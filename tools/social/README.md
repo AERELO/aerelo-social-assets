@@ -28,6 +28,8 @@ Put `aerelo-mark-small-light.svg` and `aerelo-mark-small-ink.svg` in `brand/logo
 | `python3 tools/social/social.py render <slug> --placeholders [--only 1,3]` | no |
 | `python3 tools/social/social.py status <slug>` | no |
 | `python3 tools/social/imagegen.py gen --prompt-file <file> --yes` (one standalone test image) | **yes** |
+| `python3 tools/social/social.py week [--start YYYY-MM-DD]` (default posting slots, Jamaica time) | no |
+| `python3 tools/social/social.py publish-plan <slug> --at "YYYY-MM-DD HH:MM" [--ref main]` (Zernio `posts_create` args + Notion row; posts nothing) | no |
 
 ## Budget (replaces per-call approval)
 `tools/social/budget.json` holds the standing authorization: `auto_approve` (true = paid commands run on their own), `max_images_per_post` (6),
@@ -64,6 +66,12 @@ content/<slug>/
 - `assets[]`: `id` plus exactly one of `prompt` | `prompt_file` | `existing` (a file already in the repo); optional per-asset `model/quality/size/output`.
 - `slides[]` layouts: `cover` (headline, sub?), `content` (title, lead), `stat` (stat, caption, source?), `close` (headline, cta?, sub?), `single` (headline, sub?).
   Common: `label`, `theme`, `footer`, size fields, and `artwork: {asset, mode: "full"|"panel", fit: "cover"|"contain", focus: "50% 40%", overlay: 0..1}`.
+- Content-engine layouts (any style): `chat` (`messages: [{from: them|you, text, time?}]`, up to 6, optional `title`/`lead`),
+  `phone` (`title`, `lead?`, `callout?`, `artwork` = a real screenshot, usually an `existing` asset), `checklist` (`title`, `items`, up to 7).
+  Themes: `night`, `paper`, `black`, `mist`, `teal`.
+- Content-engine keys (`brand/content-engine.md`): `pillar` (teach|show|prove|offer|local), `post_format` (carousel|single|reel), `hashtags`
+  (3–5 incl. `#AERELO`), `status` (`needs-review` → `approved` only after Aiden's yes), `concept`, `sources`, `title`, `video` (reels).
+  A manifest with `pillar` gets the stricter checks; prices must match `brand/pricing.json` while it is under 7 days old.
 - Copy is exact: it is HTML-escaped and `\n` becomes a line break. The manifest is rejected if copy says "AERELO Studios" or contains a price.
 
 ## Caching and cost

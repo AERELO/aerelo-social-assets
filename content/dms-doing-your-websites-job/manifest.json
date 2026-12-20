@@ -1,0 +1,36 @@
+{
+  "slug": "dms-doing-your-websites-job",
+  "topic": "Teach: the six questions owners answer by DM that a website or booking page should answer for them",
+  "title": "Your DMs are doing your website's job",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "planned_slot": "Mon 2026-12-28 12:00 (Jamaica)",
+  "format": "portrait",
+  "brand": {"name": "AERELO", "theme": "mist"},
+  "image_defaults": {"model": "gpt-image-2.6-sunburst", "quality": "high", "size": "1024x1536"},
+  "assets": [],
+  "slides": [
+    {"layout": "cover", "label": "For business owners", "headline": "Your DMs are\ndoing your\nwebsite's job.", "headline_size": 116,
+     "sub": "Six questions you answer every day that a page could answer for you."},
+    {"layout": "chat", "title": "It's 11 pm.\nYou see it at 7 am.", "title_size": 80,
+     "messages": [
+       {"from": "them", "text": "Hi, how much for a fade?", "time": "11:04 PM"},
+       {"from": "them", "text": "And are you open Saturday?", "time": "11:05 PM"},
+       {"from": "you", "text": "Morning! Yes, we open at 9.", "time": "7:12 AM"},
+       {"from": "them", "text": "Ok thanks, I booked somewhere else.", "time": "7:40 AM"}
+     ]},
+    {"layout": "content", "title": "\u201cWhat do you do?\u201d\n\u201cHow much?\u201d", "title_size": 96,
+     "lead": "List your services with a price or a \u2018from\u2019 price, so people can decide before they message."},
+    {"layout": "content", "title": "\u201cAre you open?\u201d\n\u201cWhere are you?\u201d", "title_size": 96,
+     "lead": "Hours, address and a map link near the top. Keep them the same as your Google listing."},
+    {"layout": "content", "title": "\u201cCan I book?\u201d\n\u201cAny space today?\u201d", "title_size": 96,
+     "lead": "A booking page shows open times and takes the booking while you sleep."},
+    {"layout": "checklist", "title": "Answer these\nbefore they ask.", "footer": "Save this",
+     "items": ["What you do", "What it costs", "When you're open", "Where to find you", "How to book", "What's free this week"]},
+    {"layout": "close", "headline": "Know an owner who\nlives in their DMs?", "sub": "Send this to them.", "cta": "Send this post"}
+  ],
+  "caption": "Your inbox shouldn't be your front desk.\n\nIf you answer \u201chow much?\u201d, \u201care you open?\u201d and \u201ccan I book?\u201d every day, those answers belong on a page people can find at 11 pm. A clear website for your salon, shop or clinic, with online booking, does that job for you.\n\nThe six to start with are on slide 6.\n\nSend this to a business owner who needs it.",
+  "hashtags": "#AERELO #SmallBusinessTips #OnlineBooking #JamaicaBusiness #KingstonJamaica",
+  "sources": []
+}

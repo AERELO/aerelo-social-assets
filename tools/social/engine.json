@@ -1,0 +1,17 @@
+{
+  "_doc": "Content-engine settings (brand/content-engine.md). Read by social.py week / publish-plan / validate.",
+  "instagram_handle": "aerelo.dev",
+  "zernio_account_id": "6b1855d8fc7fee4a6e9eee9b",
+  "timezone": "America/Jamaica",
+  "utc_offset_hours": -5,
+  "raw_base": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets",
+  "tree_base": "https://github.com/AERELO/aerelo-social-assets/tree",
+  "week": [
+    {"day": "Monday", "time": "12:00", "pillar": "teach", "format": "carousel", "note": "6-8 slides"},
+    {"day": "Wednesday", "time": "18:00", "pillar": "show", "format": "reel", "note": "15-30 s"},
+    {"day": "Thursday", "time": "09:00", "pillar": "teach or prove", "format": "carousel or single", "note": ""},
+    {"day": "Saturday", "time": "10:00", "pillar": "offer or local", "format": "single or short reel", "note": ""}
+  ],
+  "pillar_share": {"teach": 0.40, "show": 0.25, "prove": 0.15, "offer": 0.15, "local": 0.05},
+  "banned_hashtags": ["#aerostudios", "#aerelostudios", "#aerelo_studios"]
+}
