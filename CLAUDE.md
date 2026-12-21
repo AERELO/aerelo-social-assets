@@ -19,6 +19,10 @@ Aiden's latest message, then aerelo.dev, then the Notion price list outrank it.
   `"status": "approved"`, push the exports, then `social.py publish-plan <slug> --at "YYYY-MM-DD HH:MM"` for the exact `posts_create`
   arguments and Notion row. Scheduling, publishing, editing/deleting posts, and replying to comments or DMs all need his yes.
 - **Logging:** every post in the Notion Content Calendar with the fields in `brand/content-engine.md` (Daily workflow, step 6).
+- **Studio style and real screens:** `"style": "studio"` plus layouts `screen-cover`, `annotate`, `split`, `flow`, `browser`, `bignum`,
+  `versus`, `quote` (see `tools/social/README.md`). Real product screens live in `brand/captures/` (Bookings demo shops Fade Factory,
+  Lush Locks, Blue Mahoe with sample data; 7 concept sites). Bookings dashboard screens need a "demo" badge, concept screens a
+  "concept" badge/label; `validate` enforces it. Hooks, formats, captions and the idea bank: **`brand/content-bank.md`**.
 - Statics can still use `templates/static/carousel_single_generator.py`; Reels use `templates/video/` (run `audit2.py` before rendering).
 - Brand source of truth is the Project docs (`aerelo-design-theme.md`, `aerelo-design-system.md`, `aerelo-production-workflow.md`);
   company name in copy is **AERELO**.

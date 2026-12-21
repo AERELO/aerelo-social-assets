@@ -1,0 +1,128 @@
+{
+  "slug": "seven-concept-builds",
+  "title": "7 industries, 7 concept builds",
+  "series": "Concept builds",
+  "topic": "Prove: seven AERELO concept sites across seven Jamaican-style businesses, on a phone",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "pim",
+      "existing": "../../brand/captures/concepts/pimento-coal/m-hero.jpg"
+    },
+    {
+      "id": "drift",
+      "existing": "../../brand/captures/concepts/driftwood/m-hero.jpg"
+    },
+    {
+      "id": "sun",
+      "existing": "../../brand/captures/concepts/sunharbour/m-hero.jpg"
+    },
+    {
+      "id": "tenth",
+      "existing": "../../brand/captures/concepts/tenth-parish/m-hero.jpg"
+    },
+    {
+      "id": "crown",
+      "existing": "../../brand/captures/concepts/crown-cove/m-hero.jpg"
+    },
+    {
+      "id": "solace",
+      "existing": "../../brand/captures/concepts/solace-sea/m-hero.jpg"
+    },
+    {
+      "id": "lumen",
+      "existing": "../../brand/captures/concepts/lumen-gear/m-hero.jpg"
+    },
+    {
+      "id": "driftcal",
+      "existing": "../../brand/captures/concepts/driftwood/m-feature-1.jpg"
+    },
+    {
+      "id": "pimbook",
+      "existing": "../../brand/captures/concepts/pimento-coal/m-feature-1.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Concept builds",
+      "headline": "7 businesses.\n7 sites.\n*None look the same.*",
+      "headline_size": 96,
+      "artwork": {
+        "asset": "pim"
+      },
+      "device_width": 480,
+      "badge": "Concept builds · not clients"
+    },
+    {
+      "layout": "flow",
+      "title": "Food, stays, solar,\nstreetwear.",
+      "screens": [
+        "pim",
+        "drift",
+        "sun",
+        "tenth"
+      ],
+      "steps": [
+        "Grill",
+        "Villas",
+        "Solar installer",
+        "Streetwear"
+      ],
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "flow",
+      "title": "Hair, skincare,\ntech.",
+      "screens": [
+        "crown",
+        "solace",
+        "lumen"
+      ],
+      "steps": [
+        "Hair studio",
+        "Skincare store",
+        "Tech accessories"
+      ],
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "split",
+      "title": "Each one books\nits own way.",
+      "left": {
+        "label": "Villa: pick dates",
+        "asset": "driftcal"
+      },
+      "right": {
+        "label": "Grill: pick a table",
+        "asset": "pimbook"
+      },
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "content",
+      "title": "The look follows\nthe *business.*",
+      "lead": "A grill feels like smoke and fire. A villa feels slow. A solar company feels like numbers you can trust. Templates can't do that."
+    },
+    {
+      "layout": "close",
+      "headline": "Which one is\nclosest to yours?",
+      "sub": "Tell us in the comments and we'll show you how we'd build it.",
+      "cta": "Comment below"
+    }
+  ],
+  "caption": "Seven made-up businesses, seven sites, and none of them look like a template.\n\nA grill, a villa stay, a solar installer, a streetwear drop, a hair studio, a skincare store and a tech brand. Each one gets its own look and its own way to book or buy.\n\nConcept projects, designed by AERELO. Not client work.\n\nWhich one is closest to your business? Comment below.",
+  "hashtags": "#AERELO #WebDesign #JamaicaBusiness #KingstonJamaica #SmallBusinessTips",
+  "sources": [
+    "Screens: AERELO concept builds, Portfolio repo social-kit/captures"
+  ]
+}

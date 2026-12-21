@@ -69,10 +69,25 @@ content/<slug>/
 - Content-engine layouts (any style): `chat` (`messages: [{from: them|you, text, time?}]`, up to 6, optional `title`/`lead`),
   `phone` (`title`, `lead?`, `callout?`, `artwork` = a real screenshot, usually an `existing` asset), `checklist` (`title`, `items`, up to 7).
   Themes: `night`, `paper`, `black`, `mist`, `teal`.
+- **Studio style** (`"style": "studio"`, `tools/social/studio.py`): no orbit; a top bar (series/label left, `NN / NN` + logo right) and a
+  gold progress rail. `*stars*` in a headline mark the accent word. Optional manifest `series` names the top-bar series.
+  Layouts (any style, studio look): `screen-cover` (`headline`, `sub?`, `device` phone|browser, `artwork`), `annotate` (`title`, `artwork`,
+  `pins: [{x, y, text}]` in %, up to 4, `device?`), `split` (`title`, `lead?`, `left`/`right`: `{label, text}` or `{label, asset}`),
+  `flow` (`title`, `screens`: 2–4 asset ids, `steps`, `phone_width?`), `browser` (`title`, `artwork`, `url?`), `bignum` (`number`,
+  `caption`, `source?`), `versus` (`title`, `left`, `right`, `prompt?`), `quote` (`quote`, `by?`). Every slide can take `badge`.
+- **Honesty badges (enforced by `validate`):** a slide showing `brand/captures/bookings/` dashboard/desktop screens needs a `badge` containing
+  "demo"; a slide showing `brand/captures/concepts/` needs a `badge` or `label` containing "concept".
 - Content-engine keys (`brand/content-engine.md`): `pillar` (teach|show|prove|offer|local), `post_format` (carousel|single|reel), `hashtags`
   (3–5 incl. `#AERELO`), `status` (`needs-review` → `approved` only after Aiden's yes), `concept`, `sources`, `title`, `video` (reels).
   A manifest with `pillar` gets the stricter checks; prices must match `brand/pricing.json` while it is under 7 days old.
 - Copy is exact: it is HTML-escaped and `\n` becomes a line break. The manifest is rejected if copy says "AERELO Studios" or contains a price.
+
+## Capturing real screens (`brand/captures/`)
+Real screens come from running AERELO Bookings locally (repo `AERELO/aerelo-bookings`) with its demo data, never from editing images:
+Postgres 16 → `node scripts/migrate.mjs` → `node scripts/build-widget.mjs` → start the API (`tsx src/main.ts`) and dashboard
+(`next dev`) → provision the demo shops and run `node scripts/seed-live-demos.mjs` (sample customers) → capture with Playwright
+(phone 390×844 @3x, desktop 1440×900 @2x) → save as JPEG q88 under `brand/captures/bookings/`. Concept sites: capture from the
+Portfolio repo's builds into `brand/captures/concepts/<site>/`. Ideas and hooks for using them: `brand/content-bank.md`.
 
 ## Caching and cost
 - An asset is **cached** when the ledger holds a completed request whose model/quality/size/complexity/prompt match and the file still exists. `generate` never re-requests cached assets.

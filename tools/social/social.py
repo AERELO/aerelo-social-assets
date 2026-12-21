@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagegen as ig  # noqa: E402
 import layouts as lay  # noqa: E402
+import studio as stu  # noqa: E402
 
 REPO = ig.REPO
 CONTENT = REPO / "content"
@@ -35,9 +36,14 @@ SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 COPY_FIELDS = ("label", "headline", "sub", "title", "lead", "stat", "caption", "source", "cta", "footer", "callout")
 REQUIRED = {"cover": ("headline",), "content": ("title", "lead"), "stat": ("stat", "caption"),
-            "close": ("headline",), "single": ("headline",), "chat": (), "phone": ("title",), "checklist": ("title",)}
+            "close": ("headline",), "single": ("headline",), "chat": (), "phone": ("title",), "checklist": ("title",),
+            **stu.REQUIRED}
 SLIDE_KEYS = set(COPY_FIELDS) | {"layout", "theme", "artwork", "headline_size", "title_size", "stat_size", "note", "wire", "hl",
-                                 "messages", "items", "bubble_size", "item_size", "phone_height", "dot_x"}
+                                 "messages", "items", "bubble_size", "item_size", "phone_height", "dot_x",
+                                 "device", "device_width", "device_height", "device_top", "bleed", "tilt", "swipe", "badge", "url",
+                                 "pins", "note_size", "left", "right", "screens", "steps", "step_size", "number", "number_size",
+                                 "caption_size", "color", "prompt", "quote", "quote_size", "by"}
+COPY_FIELDS_EXTRA = ("swipe", "badge", "url", "number", "prompt", "quote", "by")
 ART_KEYS = {"asset", "mode", "focus", "fit", "overlay", "part", "parts", "zoom", "origin"}
 ASSET_KEYS = {"id", "prompt", "prompt_file", "existing", "model", "quality", "size", "complexity", "output", "note"}
 PRICE_RE = re.compile(r"(US\$|J\$|\bJMD\b|\bUSD\b|[$£€]\s?\d|\d\s?(USD|JMD)\b)", re.I)
@@ -210,6 +216,21 @@ def all_copy(m: dict) -> list[tuple[str, str]]:
         for f in COPY_FIELDS:
             if isinstance(s.get(f), str):
                 out.append((f"slide {n} {f}", s[f]))
+        for f in COPY_FIELDS_EXTRA:
+            if isinstance(s.get(f), str):
+                out.append((f"slide {n} {f}", s[f]))
+        for k, p in enumerate(s.get("pins") or [], 1):
+            if isinstance(p, dict) and isinstance(p.get("text"), str):
+                out.append((f"slide {n} pin {k}", p["text"]))
+        for side in ("left", "right"):
+            d = s.get(side)
+            if isinstance(d, dict):
+                for f in ("label", "text"):
+                    if isinstance(d.get(f), str):
+                        out.append((f"slide {n} {side} {f}", d[f]))
+        for k, st in enumerate(s.get("steps") or [], 1):
+            if isinstance(st, str):
+                out.append((f"slide {n} step {k}", st))
         for k, msg in enumerate(s.get("messages") or [], 1):
             if isinstance(msg, dict) and isinstance(msg.get("text"), str):
                 out.append((f"slide {n} message {k}", msg["text"]))
@@ -325,6 +346,23 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
                 E.append(f"slide {n} (checklist): 'items' must be a list of short strings")
             elif len(items) > 7:
                 E.append(f"slide {n} (checklist): at most 7 items")
+        if sl.get("layout") in stu.NEEDS_ART and not sl.get("artwork"):
+            E.append(f"slide {n} ({sl['layout']}): needs artwork (a real screenshot or photo asset)")
+        if sl.get("layout") == "annotate":
+            pins = sl.get("pins")
+            if not isinstance(pins, list) or not 1 <= len(pins) <= 4 or not all(
+                    isinstance(p, dict) and isinstance(p.get("text"), str) and 0 <= p.get("x", -1) <= 100 and 0 <= p.get("y", -1) <= 100 for p in pins):
+                E.append(f"slide {n} (annotate): 'pins' must be 1-4 of {{x: 0-100, y: 0-100, text}} (percent of the screen)")
+        if sl.get("layout") == "flow":
+            sc = sl.get("screens")
+            if not isinstance(sc, list) or not 2 <= len(sc) <= 4:
+                E.append(f"slide {n} (flow): 'screens' must list 2-4 asset ids")
+            elif len(sl.get("steps") or []) != len(sc):
+                E.append(f"slide {n} (flow): give one 'steps' entry per screen")
+        if sl.get("layout") in ("split", "versus"):
+            for side in ("left", "right"):
+                if not isinstance(sl.get(side), dict) or not sl[side].get("label"):
+                    E.append(f"slide {n} ({sl['layout']}): '{side}' needs at least a label")
         if sl.get("layout") == "phone" and not sl.get("artwork"):
             E.append(f"slide {n} (phone): needs artwork (a real screenshot as an `existing` asset; never a faked screen)")
     if not isinstance(slides, list) or not slides:
@@ -332,8 +370,8 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
         slides = []
     if len(slides) > 20:
         E.append("slides: Instagram carousels allow at most 20")
-    if m.get("style", "orbit") not in ("orbit", "cards", "spec", "pano", "wireframe", "polaroid", "zoom", "editorial"):
-        E.append('"style" must be one of orbit, cards, spec, pano, wireframe, polaroid, zoom, editorial')
+    if m.get("style", "orbit") not in ("orbit", "cards", "spec", "pano", "wireframe", "polaroid", "zoom", "editorial", "studio"):
+        E.append('"style" must be one of orbit, cards, spec, pano, wireframe, polaroid, zoom, editorial, studio')
     if m.get("style") in ("polaroid", "zoom"):
         bare = [str(k) for k, sl in enumerate(slides, 1) if sl.get("layout") in ("cover", "content") and not sl.get("artwork")]
         if bare:
@@ -376,6 +414,22 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
                     lost = 1 - (min(ar_img, ar_box) / max(ar_img, ar_box))
                     if lost > 0.35:
                         W.append(f"slide {n}: cover-fit crops about {lost:.0%} of artwork '{art['asset']}'; check 'focus' or choose a closer size")
+    for n, s_ in enumerate(slides, 1):
+        if not isinstance(s_, dict):
+            continue
+        refs = list(s_.get("screens") or []) + [s_[k].get("asset") for k in ("left", "right") if isinstance(s_.get(k), dict) and s_[k].get("asset")]
+        for r in refs:
+            if r not in ids:
+                E.append(f"slide {n}: asset '{r}' is not defined in assets")
+            else:
+                used.add(r)
+        # honesty labels for real screens: demo dashboards show sample data, concept sites are concepts
+        names = [str(ids[r].get("existing", "")) for r in refs + ([s_["artwork"]["asset"]] if isinstance(s_.get("artwork"), dict) and s_["artwork"].get("asset") in ids else [])]
+        badge = str(s_.get("badge", "")).lower()
+        if any("captures/bookings/" in x and ("desktop-" in x or "dash-" in x) for x in names) and "demo" not in badge:
+            E.append(f"slide {n}: dashboard screens show a demo shop's sample data; set 'badge' (e.g. 'Demo shop · sample data')")
+        if any("captures/concepts/" in x for x in names) and "concept" not in badge and "concept" not in str(s_.get("label", "")).lower():
+            E.append(f"slide {n}: concept-site screens need 'badge' saying it is a concept (e.g. 'Concept build')")
     for aid in ids:
         if aid not in used:
             W.append(f"asset '{aid}' is defined but no slide uses it")
@@ -689,12 +743,15 @@ def cmd_render(a) -> int:
             raise UserError(f"--only must be slide numbers 1..{n}")
     led = Ledger(post)
     used = {s["artwork"]["asset"] for s in slides if s.get("artwork")}
+    for s in slides:
+        used.update(s.get("screens") or [])
+        used.update(s[k]["asset"] for k in ("left", "right") if isinstance(s.get(k), dict) and s[k].get("asset"))
     art, placeholders = resolve_art(m, post, led, a.placeholders, used)
     src = post / "source"
     logos, logo_ph, missing = lay.resolve_logos(a.placeholders, src / "_placeholder-logo")
     fonts = lay.font_css(src)
     default_theme = m.get("brand", {}).get("theme", "night")
-    counted = ("content", "chat", "phone", "checklist")      # slides that carry the "02 / 05" counter
+    counted = ("content", "chat", "phone", "checklist", "annotate", "split", "flow", "browser", "bignum", "versus", "quote")      # slides that carry the "02 / 05" counter
     n_content = sum(1 for s in slides if s["layout"] in counted)
     pages, outs, counter = [], [], 0
     for k, s in enumerate(slides):
@@ -705,7 +762,8 @@ def cmd_render(a) -> int:
         theme = s.get("theme", default_theme)
         ctx = {"theme": theme, "i": k, "n": n, "n_content": n_content, "num": f"{counter:02d}", "W": Wd, "H": Hd,
                "story": story, "style": m.get("style", "orbit"), "logo_url": lay.rel_url(logos[theme], src),
-               "art_url": lay.rel_url(art[s["artwork"]["asset"]], src) if s.get("artwork") else None}
+               "art_url": lay.rel_url(art[s["artwork"]["asset"]], src) if s.get("artwork") else None,
+               "art_urls": {k: lay.rel_url(v, src) for k, v in art.items()}, "series": m.get("series", "")}
         name = f"slide-{k + 1:02d}"
         hf = src / f"{name}.html"
         src.mkdir(parents=True, exist_ok=True)

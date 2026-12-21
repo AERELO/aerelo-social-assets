@@ -76,7 +76,9 @@ message thread, a homepage before/after, or a photo of a real Caribbean business
 in a phone frame + gold callout), `chat` (message thread), `checklist` (save-this card), artwork panels, `polaroid`/`zoom` styles.
 - Photos: Aiden's own first, then licensed stock (Unsplash, Pexels) chosen for Caribbean people and settings. Never present stock or
   AI images as clients, and never generate fake screenshots of results. AI artwork stays per `brand/art-direction.md` (no faces).
-- Product UI is the hero for demos: real screens from Crown & Cove / Harbourview, cropped tight, one gold callout.
+- Product UI is the hero for demos: real screens from `brand/captures/` (Bookings demo shops Fade Factory Barbers, Lush Locks Hair &
+  Nails, Blue Mahoe Day Spa, labelled "Demo shop · sample data"; concept sites such as Crown & Cove, labelled as concepts), cropped
+  tight, one gold callout. Hooks, formats and the idea bank: `brand/content-bank.md`.
 - Faces on Reels: ask Aiden for talking-head or screen-plus-voice clips when he's willing.
 
 **Sizes:** feed 1080×1350, headline inside the centre 1080×1080 (grid crop). Reels/Stories 1080×1920, text out of the top 250 px and

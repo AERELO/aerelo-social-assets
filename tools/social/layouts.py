@@ -41,7 +41,8 @@ mono = GEN.mono
 dots = GEN.dots
 
 FORMATS = {"portrait": (1080, 1350), "square": (1080, 1080), "story": (1080, 1920)}
-LAYOUTS = ("cover", "content", "stat", "close", "single", "chat", "phone", "checklist")
+LAYOUTS = ("cover", "content", "stat", "close", "single", "chat", "phone", "checklist",
+           "screen-cover", "annotate", "split", "flow", "browser", "bignum", "versus", "quote")
 THEMES = tuple(TH)                      # night, paper, black, mist, teal
 FONT_DIR = TOOLS / "node_modules" / "@fontsource"
 FONT_FILES = [
@@ -191,7 +192,14 @@ def artwork_parts(s: dict, t: dict, art_url: str | None) -> tuple[str, str]:
 def build_slide(s: dict, ctx: dict) -> str:
     """ctx: theme, i, n, n_content, num, W, H, story, logo_url, art_url"""
     t = TH[ctx["theme"]]
+    import studio
+    if s.get("layout") in studio.LAYOUTS:     # screen-first layouts (studio.py) work with every style
+        return wrap(t, studio.LAYOUTS[s["layout"]](s, ctx, t), ctx["W"], ctx["H"], ctx["story"])
+    if ctx.get("style") == "studio" and s.get("layout") in studio.STUDIO_BASE:
+        return wrap(t, studio.STUDIO_BASE[s["layout"]](s, ctx, t), ctx["W"], ctx["H"], ctx["story"])
     if s.get("layout") in ENGINE_LAYOUTS:     # visual layouts work with every carousel style
+        if ctx.get("style") == "studio":
+            ctx = dict(ctx, _studio=True)
         return wrap(t, ENGINE_LAYOUTS[s["layout"]](s, ctx, t), ctx["W"], ctx["H"], ctx["story"])
     if ctx.get("style", "orbit") != "orbit":
         import styles                      # alternative carousel styles (numeral, cards, spec, pano)
@@ -251,10 +259,20 @@ def _counter(s: dict, ctx: dict) -> str:
 
 
 def _top(s: dict, ctx: dict, t: dict) -> str:
+    if ctx.get("_studio"):
+        import studio
+        return studio.top(s, dict(ctx, style="studio"), t)
     """Counter + slide dots like a content slide; in the orbit style the continuous orbit line runs behind (opaque panels sit on it)."""
     dotx = s.get("dot_x", 960 if s.get("layout") == "chat" else None)   # keep the gold dot clear of bubbles/panels
     ring = ring_svg(ctx["i"], ctx["n"], t, ctx["W"], ctx["H"], dotx) if ctx.get("style", "orbit") == "orbit" and ctx["n"] > 1 else ""
     return ring + topbar(t, _counter(s, ctx), ctx["i"], ctx["n"] if ctx["n"] > 1 else None)
+
+
+def _foot(s: dict, ctx: dict, t: dict, default: str) -> str:
+    if ctx.get("_studio"):
+        import studio
+        return studio.rail(dict(ctx, style="studio"), t)
+    return foot(t, s.get("footer", default), ctx["logo_url"])
 
 
 def _panel_bg(ctx: dict) -> str:
@@ -291,7 +309,7 @@ def chat_layout(s: dict, ctx: dict, t: dict) -> str:
     lead = _lead(t, s["lead"]) if s.get("lead") else ""
     return (_top(s, ctx, t) + title + lead
             + f'<div style="position:relative;display:flex;flex-direction:column;gap:18px;margin:56px 0 0">'
-            + "".join(bubbles) + '</div><div style="flex:1"></div>' + foot(t, s.get("footer", ""), ctx["logo_url"]))
+            + "".join(bubbles) + '</div><div style="flex:1"></div>' + _foot(s, ctx, t, ""))
 
 
 def phone_layout(s: dict, ctx: dict, t: dict) -> str:
@@ -312,7 +330,7 @@ def phone_layout(s: dict, ctx: dict, t: dict) -> str:
               f'<div style="position:relative;width:{pw}px;height:{ph}px;border-radius:{round(pw * .16)}px;background:{frame};padding:14px;'
               f'box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,{".18" if light else ".45"})">'
               f'<div style="position:relative;width:100%;height:100%;border-radius:{round(pw * .13)}px;overflow:hidden;background:#FFFFFF">{screen}</div></div>'
-            + callout + "</div>" + foot(t, s.get("footer", ""), ctx["logo_url"]))
+            + callout + "</div>" + _foot(s, ctx, t, ""))
 
 
 def checklist_layout(s: dict, ctx: dict, t: dict) -> str:
@@ -328,7 +346,7 @@ def checklist_layout(s: dict, ctx: dict, t: dict) -> str:
     return (_top(s, ctx, t) + _title(s["title"], s.get("title_size", 84), 64)
             + f'<div style="position:relative;margin-top:44px;padding:16px 44px;border-radius:28px;background:{_panel_bg(ctx)};'
               f'box-shadow:0 18px 40px rgba(0,0,0,{".07" if light else ".3"})">' + "".join(rows) + "</div>"
-            + '<div style="flex:1"></div>' + foot(t, s.get("footer", "Save this"), ctx["logo_url"]))
+            + '<div style="flex:1"></div>' + _foot(s, ctx, t, "Save this"))
 
 
 ENGINE_LAYOUTS = {"chat": chat_layout, "phone": phone_layout, "checklist": checklist_layout}
