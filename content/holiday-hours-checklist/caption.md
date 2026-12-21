@@ -6,4 +6,4 @@ People check your hours on Google, your bio and your booking page before they ma
 
 Five places to update before Christmas Eve are on the checklist. Ten minutes, done.
 
-Save this and do it today.
+Save this and do it today. Want us to check your Google listing and site too? Get a free website audit. Link in bio.

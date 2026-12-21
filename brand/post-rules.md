@@ -41,8 +41,8 @@ Hand this file to any session that makes AERELO social content (images, carousel
 - Same typography, spacing, colours and layout on every slide.
 
 ## 7. Copy and claims
-- **Prices:** only USD amounts that are on aerelo.dev/pricing, checked that week and listed in `brand/pricing.json` (the validator enforces this for content-engine posts). Coming-soon products (AERELO Stays, AERELO Pay, the shop's own WhatsApp number) never get prices or dates. Older posts without a `pillar` keep the no-prices rule.
-- One CTA per post (save, send, comment BOOK, or link in bio).
+- **No prices (Aiden, Dec 21, 2026):** no prices in captions or on slides, not even live ones. `brand/pricing.json` has `posts_may_show_prices: false` and the validator rejects any amount. (Old rule, now off: only USD amounts that are on aerelo.dev/pricing, checked that week and listed in `brand/pricing.json` (the validator enforces this for content-engine posts). Coming-soon products (AERELO Stays, AERELO Pay, the shop's own WhatsApp number) never get prices or dates. Older posts without a `pillar` keep the no-prices rule.
+- One CTA per post, and it is always a conversation, not a sale: **"Book a free call"** or **"Get a free website audit"** (link in bio). No "comment BOOK", no "save this" as the only CTA.
 - No invented features, guarantees, timelines or results.
 - Statistics need a named source and year that was opened and read for the post; otherwise drop the stat. These were already checked, and say "participants" for the Stanford study:
   - Backlinko, 2019: first Google result gets 27.6% of clicks, page two 0.63% (no ratio claim).
@@ -69,7 +69,7 @@ Hand this file to any session that makes AERELO social content (images, carousel
 ## 10. Pre-delivery checklist
 - [ ] Brand name is AERELO everywhere
 - [ ] Real logo used
-- [ ] Prices only from brand/pricing.json, checked this week (or none)
+- [ ] No prices anywhere; CTA is "Book a free call" or "Get a free website audit"
 - [ ] 3-5 hashtags including #AERELO; one CTA; caption under 150 words
 - [ ] One real visual; concept work labelled
 - [ ] Every statistic is on the approved list with source and year

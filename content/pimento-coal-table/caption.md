@@ -6,4 +6,4 @@ Pimento & Coal is a made-up Jamaican grill. The site does what a hungry person n
 
 Concept project, designed by AERELO. Not client work.
 
-Save this if you run a restaurant and your menu is still a PDF.
+Menu still a PDF? Get a free website audit. Link in bio.

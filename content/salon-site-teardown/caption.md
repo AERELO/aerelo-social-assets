@@ -6,4 +6,4 @@ Crown & Cove answers three questions before you scroll: what do I get, is it for
 
 Concept project, designed by AERELO. Not client work.
 
-Save this for when you redo your homepage.
+Want your homepage checked like this? Get a free website audit. Link in bio.

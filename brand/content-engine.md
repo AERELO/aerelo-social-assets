@@ -31,7 +31,7 @@ links: `live-demos.md` in the aerelo-bookings repo, or ask Aiden. There are no p
 
 ## Products: live vs coming soon
 Post only what is live as live. Everything else is "coming soon" / "on the way": no dates, no prices, no feature promises.
-Prices are USD before tax. **Check aerelo.dev/pricing in the week of any post that names a price**, then update
+**Update Dec 21, 2026 (Aiden): no prices in captions or on slides. Every post ends on "Book a free call" or "Get a free website audit" (link in bio).** The table below is reference only. Prices are USD before tax. **Check aerelo.dev/pricing in the week of any post that names a price**, then update
 `brand/pricing.json` (`checked` date). The validator rejects any amount not in that file, and all prices once it is over 7 days old.
 
 | Product | Status | What you may say | Price (USD, checked Dec 20, 2026) |

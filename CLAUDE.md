@@ -11,8 +11,8 @@ Aiden's latest message, then aerelo.dev, then the Notion price list outrank it.
 - **Cadence:** 4 feed posts a week (Mon 12:00 Teach carousel, Wed 18:00 Show Reel, Thu 09:00 Teach/Prove, Sat 10:00 Offer/Local,
   Jamaica time, UTC-5) plus Stories. `python tools/social/social.py week` prints the slots.
 - **Every new post** is a `content/<slug>/manifest.json` with `pillar`, `post_format`, `hashtags` (3–5, incl. `#AERELO`) and `status`.
-  Those manifests get the content-engine checks in `social.py validate` (hashtags, caption, concept label, sourced stats, live prices
-  from `brand/pricing.json` only, coming-soon wording). Older manifests without `pillar` keep the old rules.
+  Those manifests get the content-engine checks in `social.py validate` (hashtags, caption, concept label, sourced stats, no prices at all (Aiden, Dec 21: `pricing.json` `posts_may_show_prices: false`;
+  every post ends on "Book a free call" or "Get a free website audit"), coming-soon wording). Older manifests without `pillar` keep the old rules.
 - **Visual layouts** for "one real visual per post": `chat` (message thread), `phone` (a real screenshot in a phone frame, `existing`
   asset, never faked), `checklist` (save-this card). Grounds: `black` (product/demos), `mist` (education), `teal` (promo), plus `night`/`paper`, and the social palette
   `ink`, `lagoon`, `hibiscus`, `sand`, `seaglass`, `blush`, `sun` (see the brief; `sun` at most 1 tile in 9).

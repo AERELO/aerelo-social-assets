@@ -1,18 +1,72 @@
 {
   "_doc": "Live AERELO prices (USD, before tax) as shown on aerelo.dev/pricing and the Notion price list. Posts may only name an amount listed here, and only while 'checked' is within max_age_days. Re-check the live site, then update 'checked'.",
+  "posts_may_show_prices": false,
+  "_posts_note": "Aiden, Dec 21, 2026: no prices in captions or on slides. Every post ends on a call to action like 'Book a free call' or 'Get a free website audit'. This file stays as the reference for what is live.",
   "checked": "2026-12-20",
   "max_age_days": 7,
   "source": "aerelo.dev/pricing + Notion 'AERELO Price List | Websites, Care & Software'",
   "products": [
-    {"name": "Launch Website", "status": "live", "price": "from $450"},
-    {"name": "Business Website", "status": "live", "price": "from $950"},
-    {"name": "Signature Website", "status": "live", "price": "from $1,480"},
-    {"name": "Online Store", "status": "live", "price": "from $2,350"},
-    {"name": "Care Lite / Plus / Pro", "status": "live", "price": "$35 / $95 / $250 a month"},
-    {"name": "AERELO Bookings", "status": "live", "price": "Solo $19 / Studio $39 / Plus $69 a month, 7 days free"},
-    {"name": "AERELO CMS", "status": "live", "price": "Basic $19 / Team $29 / Pro $49 a month, $150 setup"}
+    {
+      "name": "Launch Website",
+      "status": "live",
+      "price": "from $450"
+    },
+    {
+      "name": "Business Website",
+      "status": "live",
+      "price": "from $950"
+    },
+    {
+      "name": "Signature Website",
+      "status": "live",
+      "price": "from $1,480"
+    },
+    {
+      "name": "Online Store",
+      "status": "live",
+      "price": "from $2,350"
+    },
+    {
+      "name": "Care Lite / Plus / Pro",
+      "status": "live",
+      "price": "$35 / $95 / $250 a month"
+    },
+    {
+      "name": "AERELO Bookings",
+      "status": "live",
+      "price": "Solo $19 / Studio $39 / Plus $69 a month, 7 days free"
+    },
+    {
+      "name": "AERELO CMS",
+      "status": "live",
+      "price": "Basic $19 / Team $29 / Pro $49 a month, $150 setup"
+    }
   ],
-  "allowed_amounts": ["450", "950", "1480", "2350", "35", "95", "250", "19", "39", "69", "29", "49", "150"],
-  "coming_soon": ["AERELO Stays", "AERELO Pay", "own WhatsApp number"],
-  "never_post": ["ticketing", "online ordering", "Bookings V2", "custom software", "WebOps"]
+  "allowed_amounts": [
+    "450",
+    "950",
+    "1480",
+    "2350",
+    "35",
+    "95",
+    "250",
+    "19",
+    "39",
+    "69",
+    "29",
+    "49",
+    "150"
+  ],
+  "coming_soon": [
+    "AERELO Stays",
+    "AERELO Pay",
+    "own WhatsApp number"
+  ],
+  "never_post": [
+    "ticketing",
+    "online ordering",
+    "Bookings V2",
+    "custom software",
+    "WebOps"
+  ]
 }

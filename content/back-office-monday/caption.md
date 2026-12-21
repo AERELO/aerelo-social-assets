@@ -4,6 +4,6 @@ Booking is half of it. The other half is knowing who's in today, who keeps no-sh
 
 This is the AERELO Bookings dashboard for a demo barbershop, with sample data: a calendar with every barber side by side, insights on what people book, and a phone view for when you're behind the chair.
 
-Online booking for barbers, salons and spas in Jamaica. 7 days free.
+Online booking for barbers, salons and spas in Jamaica.
 
-Send this to a shop owner who still runs bookings from WhatsApp.
+Want this set up for your shop? Book a free call. Link in bio.

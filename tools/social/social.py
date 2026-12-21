@@ -69,6 +69,9 @@ def price_problem(text: str, pricing: dict, today=None) -> str | None:
     import datetime as _dt
     if not PRICE_RE.search(text):
         return None
+    if pricing.get("posts_may_show_prices") is False:
+        return ("no prices in posts or captions (Aiden, Dec 21, 2026); end on a call to action such as "
+                "'Book a free call' or 'Get a free website audit'")
     if re.search(r"J\$|\bJMD\b|[£€]", text, re.I):
         return "only USD prices from aerelo.dev may appear"
     if not pricing.get("checked"):

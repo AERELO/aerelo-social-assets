@@ -6,4 +6,4 @@ Tenth Parish is a made-up streetwear label, so we built it the site a drop deser
 
 Concept project, designed by AERELO. Not client work.
 
-Send this to the friend with the clothing brand.
+Got a brand that deserves a site like this? Book a free call. Link in bio.

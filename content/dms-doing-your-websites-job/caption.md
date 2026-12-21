@@ -6,4 +6,4 @@ If you answer “how much?”, “are you open?” and “can I book?” every d
 
 The six to start with are on slide 6.
 
-Send this to a business owner who needs it.
+Want us to look at your site? Get a free website audit. Link in bio.
