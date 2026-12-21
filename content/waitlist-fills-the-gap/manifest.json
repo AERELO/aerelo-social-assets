@@ -1,0 +1,59 @@
+{
+  "slug": "waitlist-fills-the-gap",
+  "title": "A cancellation shouldn't be a gap",
+  "series": "Bookings, for real",
+  "topic": "Show: the Bookings waitlist emails people when a slot opens",
+  "pillar": "show",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "lagoon"
+  },
+  "assets": [
+    {
+      "id": "times",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-3-times-dark.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Bookings, for real",
+      "headline": "A cancellation\nshouldn't be a *gap.*",
+      "headline_size": 96,
+      "artwork": {
+        "asset": "times"
+      },
+      "device_width": 480,
+      "badge": "Demo shop · real AERELO Bookings"
+    },
+    {
+      "layout": "content",
+      "title": "Someone cancels\nat *2 pm.*",
+      "lead": "Usually the chair sits empty, or you spend an hour texting people who asked last week."
+    },
+    {
+      "layout": "content",
+      "title": "The waitlist\n*does the asking.*",
+      "lead": "People who couldn't find a time join the waitlist. When a slot opens, the three who waited longest get an email. First to book gets it."
+    },
+    {
+      "layout": "content",
+      "title": "You can still\n*call them.*",
+      "lead": "Names and numbers sit on the waitlist page if you'd rather reach out yourself."
+    },
+    {
+      "layout": "close",
+      "headline": "Waitlist comes with\n*Bookings Studio.*",
+      "sub": "US$39 a month, 7 days free. Link in bio.",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "A cancellation shouldn't mean an empty chair.\n\nWith AERELO Bookings, people who couldn't find a time can join a waitlist. When someone cancels or moves, the three who waited longest get an email, and whoever books first gets the slot. You don't text anyone.\n\nThe waitlist is part of Bookings Studio: US$39 a month, 7 days free.\n\nLink in bio: aerelo.dev",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Fri 2026-12-25 13:00 (Jamaica)"
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "websites-from-450",
+  "title": "A website from US$450",
+  "series": "",
+  "topic": "Offer: Launch Website and Business Website",
+  "pillar": "offer",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "ink"
+  },
+  "assets": [],
+  "slides": [
+    {
+      "layout": "bignum",
+      "label": "Launch Website",
+      "number": "US$450",
+      "caption": "gets you a *one-page site* built around one clear offer.",
+      "number_size": 250
+    },
+    {
+      "layout": "content",
+      "title": "Words written\n*for you.*",
+      "lead": "You tell us what you sell. We write the copy, design the page and put it live."
+    },
+    {
+      "layout": "split",
+      "title": "Launch or\n*Business?*",
+      "left": {
+        "label": "Launch · from US$450",
+        "text": "One page, one clear offer. For a new business or one main service."
+      },
+      "right": {
+        "label": "Business · from US$950",
+        "text": "Up to 5 pages, for a real service list."
+      }
+    },
+    {
+      "layout": "close",
+      "headline": "Every package at\n*aerelo.dev/pricing*",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "\"Websites are expensive.\" A Launch Website starts at US$450.\n\nThat's a one-page site built around one clear offer, with the copy written for you. Need room for a full service list? The Business Website gives you up to 5 pages, from US$950.\n\nEvery package is on aerelo.dev/pricing. Link in bio.",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Sun 2026-12-27 18:00 (Jamaica)"
+}

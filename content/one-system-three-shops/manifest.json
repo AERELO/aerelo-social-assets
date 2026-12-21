@@ -1,0 +1,75 @@
+{
+  "slug": "one-system-three-shops",
+  "title": "Barber, salon, spa: one system",
+  "series": "Bookings, for real",
+  "topic": "Show: the three demo shops' booking pages",
+  "pillar": "show",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "seaglass"
+  },
+  "assets": [
+    {
+      "id": "fade",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-1-services.jpg"
+    },
+    {
+      "id": "lush",
+      "existing": "../../brand/captures/bookings/phone-lush-locks-1-services.jpg"
+    },
+    {
+      "id": "mahoe",
+      "existing": "../../brand/captures/bookings/phone-blue-mahoe-1-services.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "flow",
+      "label": "Bookings, for real",
+      "title": "Barber, salon, spa.\n*One system.*",
+      "screens": [
+        "fade",
+        "lush",
+        "mahoe"
+      ],
+      "steps": [
+        "Fade Factory",
+        "Lush Locks",
+        "Blue Mahoe"
+      ],
+      "badge": "Demo shops · real AERELO Bookings"
+    },
+    {
+      "layout": "split",
+      "title": "Your name,\nyour *look.*",
+      "left": {
+        "label": "Barbershop",
+        "asset": "fade"
+      },
+      "right": {
+        "label": "Hair & nails",
+        "asset": "lush"
+      },
+      "badge": "Demo shops"
+    },
+    {
+      "layout": "content",
+      "title": "Your link.\nYour *QR code.*",
+      "lead": "Booking link in your bio, QR code on the counter, widget on your website. Bookings come in while you work."
+    },
+    {
+      "layout": "close",
+      "headline": "Try it free\nfor *7 days.*",
+      "sub": "AERELO Bookings, from US$19 a month. Link in bio.",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "A barbershop, a hair and nail salon and a day spa. Same booking system, three different looks.\n\nThese are our demo shops on AERELO Bookings: your services, your staff, your colours, and a link people can book from at any hour. Put it in your bio, print the QR code for the counter, or add it to your website.\n\nFrom US$19 a month, 7 days free.\n\nLink in bio: aerelo.dev",
+  "hashtags": "#AERELO #OnlineBooking #SalonOwner #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Thu 2026-12-24 09:00 (Jamaica)"
+}

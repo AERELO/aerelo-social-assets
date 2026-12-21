@@ -1,0 +1,78 @@
+{
+  "slug": "driftwood-villas",
+  "title": "Driftwood Villas: where the sea sets the pace",
+  "series": "Concept builds",
+  "topic": "Prove: villa stay concept site, image tile",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "hero",
+      "existing": "../../brand/captures/concepts/driftwood/m-hero.jpg"
+    },
+    {
+      "id": "sec",
+      "existing": "../../brand/captures/concepts/driftwood/m-section.jpg"
+    },
+    {
+      "id": "feat",
+      "existing": "../../brand/captures/concepts/driftwood/m-feature-1.jpg"
+    },
+    {
+      "id": "desk",
+      "existing": "../../brand/captures/concepts/driftwood/d-hero.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "hero",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build"
+    },
+    {
+      "layout": "browser",
+      "title": "A villa site that\n*sells the morning.*",
+      "artwork": {
+        "asset": "desk"
+      },
+      "url": "driftwoodvillas.concept",
+      "badge": "Concept build"
+    },
+    {
+      "layout": "flow",
+      "title": "Feel it, pick it,\n*check dates.*",
+      "screens": [
+        "hero",
+        "sec",
+        "feat"
+      ],
+      "steps": [
+        "The view",
+        "The villas",
+        "Availability"
+      ],
+      "badge": "Concept build"
+    },
+    {
+      "layout": "close",
+      "headline": "Got a place people\nshould *wake up in?*",
+      "sub": "Concept project, designed by AERELO.",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "Where the sea sets the pace.\n\nDriftwood Villas is a made-up boutique stay. The site leads with the feeling, then lets guests pick a villa and check availability without sending a single email.\n\nConcept project, designed by AERELO. Not client work.\n\nSend this to someone who runs a villa or guest house.",
+  "hashtags": "#AERELO #WebDesign #JamaicaTravel #JamaicaBusiness",
+  "sources": [],
+  "concept": true,
+  "planned_slot": "Sat 2026-12-26 09:00 (Jamaica)"
+}

@@ -1,23 +1,75 @@
 {
-  "slug": "dm-to-book-or-book-online", "title": "DM to book, or book online?", "series": "Owner questions",
+  "slug": "dm-to-book-or-book-online",
+  "title": "DM to book, or book online?",
+  "series": "Owner questions",
   "topic": "Teach + engagement: 'DM to book' vs a booking link, with a poll",
-  "pillar": "teach", "post_format": "carousel", "status": "needs-review", "style": "studio",
-  "format": "portrait", "brand": {"name": "AERELO", "theme": "mist"},
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "mist"
+  },
   "assets": [],
   "slides": [
-    {"layout": "quote", "label": "Owner questions", "quote": "\u201cDM to book.\u201d", "quote_size": 150, "by": "Half the bios in Kingston", "theme": "teal"},
-    {"layout": "versus", "title": "Which one is\nin your bio?",
-     "left": {"label": "DM to book", "text": "Every booking starts a chat you have to answer."},
-     "right": {"label": "Book online", "text": "People pick a time that's free and you get a notification."},
-     "prompt": "Comment A or B. Be honest."},
-    {"layout": "content", "title": "DMs need you\n*awake.*", "lead": "Most \u201chow much?\u201d messages come in after you close. By morning, some of them booked somewhere else."},
-    {"layout": "content", "title": "DMs don't know\nyour *calendar.*", "lead": "So you scroll, check, reply, wait. A booking page only shows the times you actually have."},
-    {"layout": "content", "title": "Keep the DMs\nfor the *chat.*", "lead": "Questions, photos of the style they want, \u201cyou can fit me in?\u201d. Let the link do the booking."},
-    {"layout": "checklist", "title": "Switch in\none afternoon.", "footer": "",
-     "items": ["List your services and prices", "Set your hours", "Put the booking link in your bio", "Pin a story: \u201cBook here\u201d", "Reply to DMs with the link"]},
-    {"layout": "close", "headline": "Send this to a shop\nstill booking by DM.", "cta": "Send it"}
+    {
+      "layout": "quote",
+      "label": "Owner questions",
+      "quote": "“DM to book.”",
+      "quote_size": 150,
+      "by": "Half the bios in Kingston",
+      "theme": "teal"
+    },
+    {
+      "layout": "versus",
+      "title": "Which one is\nin your bio?",
+      "left": {
+        "label": "DM to book",
+        "text": "Every booking starts a chat you have to answer."
+      },
+      "right": {
+        "label": "Book online",
+        "text": "People pick a time that's free and you get a notification."
+      },
+      "prompt": "Comment A or B. Be honest."
+    },
+    {
+      "layout": "content",
+      "title": "DMs need you\n*awake.*",
+      "lead": "Most “how much?” messages come in after you close. By morning, some of them booked somewhere else."
+    },
+    {
+      "layout": "content",
+      "title": "DMs don't know\nyour *calendar.*",
+      "lead": "So you scroll, check, reply, wait. A booking page only shows the times you actually have."
+    },
+    {
+      "layout": "content",
+      "title": "Keep the DMs\nfor the *chat.*",
+      "lead": "Questions, photos of the style they want, “you can fit me in?”. Let the link do the booking."
+    },
+    {
+      "layout": "checklist",
+      "title": "Switch in\none afternoon.",
+      "footer": "",
+      "items": [
+        "List your services and prices",
+        "Set your hours",
+        "Put the booking link in your bio",
+        "Pin a story: “Book here”",
+        "Reply to DMs with the link"
+      ]
+    },
+    {
+      "layout": "close",
+      "headline": "Send this to a shop\nstill booking by DM.",
+      "cta": "Send it"
+    }
   ],
-  "caption": "\u201cDM to book\u201d feels personal. It also means every booking waits for you to wake up.\n\nKeep DMs for questions and photos of the style they want. Let a booking link do the booking: it only shows the times you actually have and it works at 11 pm.\n\nWhich one is in your bio right now? Comment A or B.",
+  "caption": "“DM to book” feels personal. It also means every booking waits for you to wake up.\n\nKeep DMs for questions and photos of the style they want. Let a booking link do the booking: it only shows the times you actually have and it works at 11 pm.\n\nWhich one is in your bio right now? Comment A or B.",
   "hashtags": "#AERELO #OnlineBooking #SmallBusinessTips #JamaicaBusiness #SupportLocalJA",
-  "sources": []
+  "sources": [],
+  "planned_slot": "Thu 2026-12-24 13:00 (Jamaica)"
 }

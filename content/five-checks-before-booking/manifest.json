@@ -1,0 +1,79 @@
+{
+  "slug": "five-checks-before-booking",
+  "title": "5 things people check before they book",
+  "series": "Before they book",
+  "topic": "Teach: what customers look for before booking",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "mist"
+  },
+  "assets": [
+    {
+      "id": "mahoe",
+      "existing": "../../brand/captures/bookings/phone-blue-mahoe-1-services.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Before they book",
+      "headline": "5 things people\ncheck *before* they book.",
+      "headline_size": 92,
+      "artwork": {
+        "asset": "mahoe"
+      },
+      "device_width": 470,
+      "badge": "Demo shop"
+    },
+    {
+      "layout": "content",
+      "title": "1. Can I see\nthe *price?*",
+      "lead": "Not \"DM for price\". A starting price is enough to keep them from leaving."
+    },
+    {
+      "layout": "content",
+      "title": "2. Is it\n*near me?*",
+      "lead": "Your area in plain words, and parking if it's tricky."
+    },
+    {
+      "layout": "content",
+      "title": "3. Are you\n*open?*",
+      "lead": "Hours that match on Google, Instagram and the door."
+    },
+    {
+      "layout": "content",
+      "title": "4. Is the work\n*any good?*",
+      "lead": "Recent photos of your own work. Not stock, not from 2019."
+    },
+    {
+      "layout": "content",
+      "title": "5. Can I book\n*without calling?*",
+      "lead": "A link that shows the times you actually have."
+    },
+    {
+      "layout": "checklist",
+      "title": "Check yours\ntonight.",
+      "items": [
+        "Prices or a starting price",
+        "Area and parking",
+        "Hours that match everywhere",
+        "Recent photos of your work",
+        "A booking link"
+      ]
+    },
+    {
+      "layout": "close",
+      "headline": "Send this to a shop\nthat needs it.",
+      "cta": "Send it"
+    }
+  ],
+  "caption": "Before anyone books, they check five things. Miss one and they keep scrolling.\n\nPrice, location, hours, proof of your work, and an easy way to book. Most shops nail two or three. The checklist on slide 7 takes five minutes to run through.\n\nSend this to a shop owner who needs it.",
+  "hashtags": "#AERELO #SmallBusinessTips #SalonOwner #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Sat 2026-12-26 18:00 (Jamaica)"
+}

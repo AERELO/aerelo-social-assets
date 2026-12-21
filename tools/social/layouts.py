@@ -290,7 +290,10 @@ def _foot(s: dict, ctx: dict, t: dict, default: str) -> str:
 
 
 def _panel_bg(ctx: dict) -> str:
-    return {"mist": "#FFFFFF", "paper": "#FFFFFF", "teal": "#0A7581", "black": "#121515"}.get(ctx["theme"], "#1A1F1F")
+    fixed = {"mist": "#FFFFFF", "paper": "#FFFFFF", "teal": "#0A7581", "black": "#121515", "night": "#1A1F1F"}
+    if ctx["theme"] in fixed:
+        return fixed[ctx["theme"]]
+    return "rgba(255,255,255,.72)" if ctx["theme"] in LIGHT_THEMES else "rgba(255,255,255,.07)"   # social palette grounds
 
 
 def _title(text: str, size: int, top: int) -> str:
