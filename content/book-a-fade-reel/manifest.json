@@ -5,7 +5,7 @@
   "series": "Bookings, for real",
   "pillar": "show",
   "post_format": "reel",
-  "status": "needs-review",
+  "status": "rejected",
   "brand": {
     "name": "AERELO",
     "theme": "ink"
@@ -19,7 +19,7 @@
   "sources": [
     "Screens: AERELO Bookings, Fade Factory demo shop (seeded sample data), captured Dec 21 2026 from aerelo-bookings running locally; badge on screen says demo"
   ],
-  "planned_slot": "Mon 2026-12-21 18:00 (Jamaica)",
+  "planned_slot": "not used: Aiden, Dec 21: no videos for now, images only",
   "notes": "Replaces book-a-fade-in-4-taps (carousel, moved to the bank). Music is synthesized (templates/video/screenreel/screenmusic.py), no licensed audio.",
   "slides": []
 }
