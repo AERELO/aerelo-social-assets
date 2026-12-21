@@ -1,0 +1,59 @@
+{
+  "slug": "whatsapp-reminders",
+  "title": "Reminders on the app they actually open",
+  "series": "Bookings, for real",
+  "topic": "Show: Bookings sends email + WhatsApp reminders",
+  "pillar": "show",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "ink"
+  },
+  "assets": [],
+  "slides": [
+    {
+      "layout": "chat",
+      "title": "Reminders on the app\nthey actually open.",
+      "messages": [
+        {
+          "from": "you",
+          "text": "Fade Factory Barbers: your Skin fade is today at 3:00 pm. Need to change it? Tap the link.",
+          "time": "8:00"
+        },
+        {
+          "from": "them",
+          "text": "Perfect, see you at 3",
+          "time": "8:02"
+        }
+      ]
+    },
+    {
+      "layout": "content",
+      "title": "Sent the\n*morning of.*",
+      "lead": "At 8 a.m., or three hours before an early slot: your business name, the service, the time and a link to change or cancel."
+    },
+    {
+      "layout": "content",
+      "title": "Email the\n*day before.*",
+      "lead": "Every customer gets an email the day before. WhatsApp goes to people who ticked the box when they booked."
+    },
+    {
+      "layout": "content",
+      "title": "STOP means\n*stop.*",
+      "lead": "Anyone who replies STOP isn't messaged again. No awkward follow-ups."
+    },
+    {
+      "layout": "close",
+      "headline": "WhatsApp reminders come\nwith *Bookings Studio.*",
+      "sub": "Book a free call. Link in bio.",
+      "cta": "Book a free call"
+    }
+  ],
+  "caption": "Your customers don't check email. They check WhatsApp.\n\nAERELO Bookings emails a reminder the day before, then on the day sends a WhatsApp message to anyone who ticked the box: your name, the service, the time and a link to change or cancel. Reply STOP and they're never messaged again.\n\nWhatsApp reminders are part of Bookings Studio.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #OnlineBooking #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Wed 2026-12-23 09:00 (Jamaica)"
+}

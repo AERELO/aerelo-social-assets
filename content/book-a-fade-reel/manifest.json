@@ -1,0 +1,25 @@
+{
+  "slug": "book-a-fade-reel",
+  "title": "Book a fade in 4 taps (Reel)",
+  "topic": "Reel: a customer books a skin fade at the Fade Factory demo shop on AERELO Bookings, 4 taps, real screens",
+  "series": "Bookings, for real",
+  "pillar": "show",
+  "post_format": "reel",
+  "status": "rejected",
+  "brand": {
+    "name": "AERELO",
+    "theme": "ink"
+  },
+  "grid_ground": "ink",
+  "video": "exports/reel.mp4",
+  "cover": "exports/cover.jpg",
+  "reel_spec": "templates/video/screenreel/specs/r1-book-a-fade.json",
+  "caption": "Your customers want to book at 11 pm. You want to sleep.\n\nThis is AERELO Bookings on a demo barbershop, real screens: pick a cut, pick a barber, pick a time that's actually free, done. The shop gets it in their calendar, the customer gets a confirmation email and a reminder before the appointment.\n\nOnline booking for barbers, salons and spas in Jamaica, from US$19 a month, 7 days free.\n\nComment BOOK and we'll send you the demo.",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness #KingstonJamaica",
+  "sources": [
+    "Screens: AERELO Bookings, Fade Factory demo shop (seeded sample data), captured Dec 21 2026 from aerelo-bookings running locally; badge on screen says demo"
+  ],
+  "planned_slot": "not used: Aiden, Dec 21: no videos for now, images only",
+  "notes": "Replaces book-a-fade-in-4-taps (carousel, moved to the bank). Music is synthesized (templates/video/screenreel/screenmusic.py), no licensed audio.",
+  "slides": []
+}
