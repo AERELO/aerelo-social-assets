@@ -365,7 +365,15 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
                     E.append(f"slide {n} ({sl['layout']}): '{side}' needs at least a label")
         if sl.get("layout") == "phone" and not sl.get("artwork"):
             E.append(f"slide {n} (phone): needs artwork (a real screenshot as an `existing` asset; never a faked screen)")
-    if not isinstance(slides, list) or not slides:
+    if m.get("post_format") == "reel":
+        vid, cov = m.get("video"), m.get("cover")
+        if not vid or not (post / vid).is_file():
+            E.append("reel: 'video' must point to the rendered mp4 inside the post folder")
+        if not cov or not (post / cov).is_file():
+            E.append("reel: 'cover' must point to a cover frame inside the post folder (it is the grid tile)")
+        if "demo" not in m.get("caption", "").lower() and "demo" not in " ".join(m.get("sources", [])).lower():
+            W.append("reel: say in the caption or sources that product screens are a demo shop")
+    elif not isinstance(slides, list) or not slides:
         E.append("slides: need at least one slide")
         slides = []
     if len(slides) > 20:
@@ -873,6 +881,8 @@ TILE_KIND = {"photo": "image", "screen-cover": "screen", "flow": "screen", "brow
 
 def grid_tile(m: dict) -> tuple[str, str]:
     """(kind, ground) of a post's first slide, as it shows on the profile grid."""
+    if m.get("post_format") == "reel":           # a reel shows its cover: a real screen in a phone on the reel's ground
+        return "screen", m.get("grid_ground") or m.get("brand", {}).get("theme", "night")
     s0 = m["slides"][0]
     ground = s0.get("theme") or m.get("brand", {}).get("theme", "night")
     kind = TILE_KIND.get(s0.get("layout"), "type")
@@ -899,7 +909,7 @@ def cmd_grid(a) -> int:
     tiles, imgs = [], []
     for arg in a.posts:
         m, post = load_manifest(arg)
-        first = post / "exports" / "slide-01.png"
+        first = post / (m["cover"] if m.get("post_format") == "reel" and m.get("cover") else "exports/slide-01.png")
         if not first.exists():
             print(f"{m['slug']}: no exports yet; run render first"); return 1
         kind, ground = grid_tile(m)

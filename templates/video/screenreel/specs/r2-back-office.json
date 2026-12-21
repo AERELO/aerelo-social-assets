@@ -1,0 +1,87 @@
+{
+ "name": "r2-back-office",
+ "duration": 19.5,
+ "bpm": 88,
+ "mood": "calm",
+ "bg": "#121515",
+ "bg2": "#1d2a2c",
+ "badge": "Demo shop \u00b7 sample data",
+ "scenes": [
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/dash-cal-wed.jpg",
+   "at": 0,
+   "zoom": {
+    "to": 1.12,
+    "t0": 0,
+    "d": 4.2,
+    "y": 30,
+    "x": 50
+   }
+  },
+  {
+   "src": "../../../../brand/captures/bookings/phone-dash-fade-factory-insights.jpg",
+   "at": 4.4,
+   "zoom": {
+    "to": 1.18,
+    "t0": 4.6,
+    "d": 3.6,
+    "y": 25,
+    "x": 20
+   }
+  },
+  {
+   "src": "../../../../brand/captures/bookings/phone-dash-fade-factory-earnings.jpg",
+   "at": 8.2,
+   "zoom": {
+    "to": 1.15,
+    "t0": 8.4,
+    "d": 3.6,
+    "y": 35,
+    "x": 50
+   }
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/dash-clients.jpg",
+   "at": 12.0,
+   "zoom": {
+    "to": 1.12,
+    "t0": 12.2,
+    "d": 3.0,
+    "y": 40,
+    "x": 50
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Your shop's week,<br><b>on one screen.</b>",
+   "at": 0,
+   "out": 2.5
+  },
+  {
+   "text": "Who's <b>in.</b>",
+   "at": 2.6,
+   "out": 4.3
+  },
+  {
+   "text": "What's <b>busy.</b>",
+   "at": 4.5,
+   "out": 8.0
+  },
+  {
+   "text": "What <b>came in.</b>",
+   "at": 8.3,
+   "out": 11.8
+  },
+  {
+   "text": "Who <b>comes back.</b>",
+   "at": 12.1,
+   "out": 15.2
+  }
+ ],
+ "end": {
+  "at": 15.6,
+  "cta": "From US$19 a month",
+  "sub": "AERELO Bookings \u00b7 link in bio"
+ }
+}

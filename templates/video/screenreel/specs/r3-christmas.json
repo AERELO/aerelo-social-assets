@@ -1,0 +1,110 @@
+{
+ "name": "r3-christmas",
+ "duration": 17.6,
+ "bpm": 92,
+ "mood": "warm",
+ "bg": "#3d1520",
+ "bg2": "#6E2433",
+ "badge": "Demo shop \u00b7 real AERELO Bookings",
+ "scenes": [
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-1-services.jpg",
+   "at": 0,
+   "tap": [
+    83.5703125,
+    630.921875,
+    1.6
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-1b-picked.jpg",
+   "at": 2.0,
+   "slide": false,
+   "tap": [
+    314.0,
+    724.734375,
+    2.5
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-2-barber.jpg",
+   "at": 3.0,
+   "tap": [
+    122.9609375,
+    281.421875,
+    3.9
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-3a-day.jpg",
+   "at": 4.4,
+   "tap": [
+    228.0,
+    393.671875,
+    5.3
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-3-times.jpg",
+   "at": 5.8,
+   "slide": false,
+   "tap": [
+    73.6640625,
+    523.046875,
+    6.6
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-3b-picked.jpg",
+   "at": 7.0,
+   "slide": false,
+   "tap": [
+    314.0,
+    810.0,
+    7.5
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-4-confirm.jpg",
+   "at": 8.0,
+   "tap": [
+    280.890625,
+    810.0,
+    9.0
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r3-5-booked.jpg",
+   "at": 9.5,
+   "zoom": {
+    "to": 1.3,
+    "t0": 10.2,
+    "d": 1.6,
+    "y": 12,
+    "x": 0
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Merry Christmas<br><b>from AERELO.</b>",
+   "at": 0,
+   "out": 3.0
+  },
+  {
+   "text": "You rest.",
+   "at": 3.1,
+   "out": 5.6
+  },
+  {
+   "text": "Your link <b>keeps booking.</b>",
+   "at": 5.8,
+   "out": 13.0
+  }
+ ],
+ "end": {
+  "at": 13.4,
+  "cta": "Link in bio",
+  "sub": "Merry Christmas from AERELO"
+ }
+}
