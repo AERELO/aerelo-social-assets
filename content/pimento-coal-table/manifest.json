@@ -1,0 +1,92 @@
+{
+  "slug": "pimento-coal-table",
+  "title": "Pimento & Coal: book a table",
+  "series": "Concept builds",
+  "topic": "Prove: the Pimento & Coal grill concept site, image-led grid tile",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "hero",
+      "existing": "../../brand/captures/concepts/pimento-coal/m-hero.jpg"
+    },
+    {
+      "id": "sec",
+      "existing": "../../brand/captures/concepts/pimento-coal/m-section.jpg"
+    },
+    {
+      "id": "feat",
+      "existing": "../../brand/captures/concepts/pimento-coal/m-feature-1.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "hero",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build"
+    },
+    {
+      "layout": "annotate",
+      "title": "Hungry people\ndon't *scroll.*",
+      "artwork": {
+        "asset": "hero"
+      },
+      "device_width": 400,
+      "badge": "Concept build",
+      "pins": [
+        {
+          "x": 50,
+          "y": 32,
+          "text": "What it is, in one line"
+        },
+        {
+          "x": 30,
+          "y": 80,
+          "text": "Book a table, right there"
+        },
+        {
+          "x": 74,
+          "y": 80,
+          "text": "The menu, one tap away"
+        }
+      ]
+    },
+    {
+      "layout": "flow",
+      "title": "Smoke, menu,\n*table.*",
+      "screens": [
+        "hero",
+        "sec",
+        "feat"
+      ],
+      "steps": [
+        "The feeling",
+        "The food",
+        "The booking"
+      ],
+      "badge": "Concept build"
+    },
+    {
+      "layout": "close",
+      "headline": "Got a kitchen\nworth showing *off?*",
+      "sub": "Concept project, designed by AERELO.",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "Slow smoke, bright spice and fire at the centre of the table.\n\nPimento & Coal is a made-up Jamaican grill. The site does what a hungry person needs: shows the food, says what it is in one line, and puts \"Book a table\" right under it.\n\nConcept project, designed by AERELO. Not client work.\n\nSave this if you run a restaurant and your menu is still a PDF.",
+  "hashtags": "#AERELO #WebDesign #JamaicaFood #JamaicaBusiness",
+  "sources": [
+    "Screens: Pimento & Coal concept build, Portfolio repo social-kit/captures"
+  ]
+}

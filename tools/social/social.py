@@ -42,8 +42,8 @@ SLIDE_KEYS = set(COPY_FIELDS) | {"layout", "theme", "artwork", "headline_size", 
                                  "messages", "items", "bubble_size", "item_size", "phone_height", "dot_x",
                                  "device", "device_width", "device_height", "device_top", "bleed", "tilt", "swipe", "badge", "url",
                                  "pins", "note_size", "left", "right", "screens", "steps", "step_size", "number", "number_size",
-                                 "caption_size", "color", "prompt", "quote", "quote_size", "by"}
-COPY_FIELDS_EXTRA = ("swipe", "badge", "url", "number", "prompt", "quote", "by")
+                                 "caption_size", "color", "prompt", "quote", "quote_size", "by", "kicker", "scrim", "scrim_color"}
+COPY_FIELDS_EXTRA = ("swipe", "badge", "url", "number", "prompt", "quote", "by", "kicker")
 ART_KEYS = {"asset", "mode", "focus", "fit", "overlay", "part", "parts", "zoom", "origin"}
 ASSET_KEYS = {"id", "prompt", "prompt_file", "existing", "model", "quality", "size", "complexity", "output", "note"}
 PRICE_RE = re.compile(r"(US\$|J\$|\bJMD\b|\bUSD\b|[$£€]\s?\d|\d\s?(USD|JMD)\b)", re.I)
@@ -761,7 +761,7 @@ def cmd_render(a) -> int:
             continue
         theme = s.get("theme", default_theme)
         ctx = {"theme": theme, "i": k, "n": n, "n_content": n_content, "num": f"{counter:02d}", "W": Wd, "H": Hd,
-               "story": story, "style": m.get("style", "orbit"), "logo_url": lay.rel_url(logos[theme], src),
+               "story": story, "style": m.get("style", "orbit"), "logo_url": lay.rel_url(logos[theme], src), "logo_light": lay.rel_url(logos["black"], src),
                "art_url": lay.rel_url(art[s["artwork"]["asset"]], src) if s.get("artwork") else None,
                "art_urls": {k: lay.rel_url(v, src) for k, v in art.items()}, "series": m.get("series", "")}
         name = f"slide-{k + 1:02d}"
@@ -864,6 +864,69 @@ DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 def jamaica_tz(eng: dict):
     import datetime as _dt
     return _dt.timezone(_dt.timedelta(hours=eng.get("utc_offset_hours", -5)), "Jamaica")
+
+
+TILE_KIND = {"photo": "image", "screen-cover": "screen", "flow": "screen", "browser": "screen", "annotate": "screen", "phone": "screen",
+             "split": "screen", "poster": "type", "cover": "type", "single": "type", "quote": "type", "bignum": "type", "stat": "type",
+             "versus": "type", "chat": "scene", "checklist": "type"}
+
+
+def grid_tile(m: dict) -> tuple[str, str]:
+    """(kind, ground) of a post's first slide, as it shows on the profile grid."""
+    s0 = m["slides"][0]
+    ground = s0.get("theme") or m.get("brand", {}).get("theme", "night")
+    kind = TILE_KIND.get(s0.get("layout"), "type")
+    return kind, ("photo" if kind == "image" else ground)
+
+
+def grid_problems(tiles: list[tuple[str, str, str]], cols: int = 3) -> list[str]:
+    """tiles: (slug, kind, ground), newest first. Neighbours (side by side or one above the other) must differ in kind and ground."""
+    out = []
+    for i, (slug, kind, ground) in enumerate(tiles):
+        for j in ([i + 1] if (i + 1) % cols else []) + [i + cols]:
+            if j < len(tiles):
+                o = tiles[j]
+                if kind == o[1]:
+                    out.append(f"{slug} and {o[0]} are both {kind} tiles side by side / stacked")
+                elif ground == o[2] and ground != "photo":
+                    out.append(f"{slug} and {o[0]} share the {ground} ground side by side / stacked")
+    return out
+
+
+def cmd_grid(a) -> int:
+    """FREE: preview the profile grid (newest first) from each post's rendered slide 1, cropped to Instagram's 3:4 grid tile."""
+    from PIL import Image, ImageDraw
+    tiles, imgs = [], []
+    for arg in a.posts:
+        m, post = load_manifest(arg)
+        first = post / "exports" / "slide-01.png"
+        if not first.exists():
+            print(f"{m['slug']}: no exports yet; run render first"); return 1
+        kind, ground = grid_tile(m)
+        tiles.append((m["slug"], kind, ground)); imgs.append(Image.open(first).convert("RGB"))
+    tw, gap, cols = 360, 4, 3
+    th = round(tw * 4 / 3)
+    rows = -(-len(imgs) // cols)
+    sheet = Image.new("RGB", (cols * tw + (cols - 1) * gap, 70 + rows * (th + gap)), "#0B0F0F")
+    d = ImageDraw.Draw(sheet)
+    d.text((14, 24), "aerelo.dev  planned grid (newest top-left, 3:4 tiles as the profile shows them)", fill="#F4F9F9")
+    for k, im in enumerate(imgs):
+        w, h = im.size
+        cw = min(w, round(h * 3 / 4))                     # 4:5 posts lose a strip at each side in the 3:4 grid
+        im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h)).resize((tw, th))
+        x, y = (k % cols) * (tw + gap), 70 + (k // cols) * (th + gap)
+        sheet.paste(im, (x, y))
+        if a.labels:
+            d.text((x + 8, y + th - 18), f"{k + 1}. {tiles[k][0]}  [{tiles[k][1]}/{tiles[k][2]}]", fill="#F5C13A")
+    out = Path(a.out) if a.out else CONTENT / "_grid" / "grid-preview.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out)
+    print(f"Grid preview: {shown(out)}")
+    probs = grid_problems(tiles)
+    for p_ in probs:
+        print(f"  rhythm: {p_}")
+    print("Grid rhythm OK." if not probs else f"{len(probs)} rhythm note(s): reorder the posts or change a cover.")
+    return 0
 
 
 def cmd_week(a) -> int:
@@ -1009,6 +1072,8 @@ def main(argv=None) -> int:
     p.add_argument("--dry", action="store_true", help="preview only, never spend"); p.add_argument("--override-budget", action="store_true")
     p.add_argument("--retry-pending", action="store_true"); p.add_argument("--env-file", type=Path); p.set_defaults(fn=cmd_regen)
     p = sub.add_parser("review"); post_arg(p); p.set_defaults(fn=cmd_review)
+    p = sub.add_parser("grid"); p.add_argument("posts", nargs="+", help="post slugs, newest first"); p.add_argument("--out")
+    p.add_argument("--labels", action="store_true", help="print slug and tile type on each tile"); p.set_defaults(fn=cmd_grid)
     p = sub.add_parser("week"); p.add_argument("--start", help="any date in the week, YYYY-MM-DD (default today)"); p.set_defaults(fn=cmd_week)
     p = sub.add_parser("publish-plan"); post_arg(p)
     p.add_argument("--at", required=True, help="publish time, Jamaica time: 'YYYY-MM-DD HH:MM'")

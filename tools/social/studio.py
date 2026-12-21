@@ -12,6 +12,8 @@ Layouts (any style):
   bignum        one huge number and what it means                             (number, caption, source?)
   versus        "A or B?" two cards, for polls and comments                   (left{label,text}, right{...})
   quote         one big line in quotes (an owner's DM, a customer question)   (quote, by?)
+  photo         full-bleed real photo or site screen, little or no text        (artwork, headline?, sub?, badge?)
+  poster        2-6 huge words as the image                                   (headline, kicker?, sub?, footer?)
 
 Style "studio": no orbit line. Continuity is a gold progress rail at the bottom of every slide and a fixed top bar
 (series name left, wordmark right). cover / content / close / single / stat get studio versions too.
@@ -262,9 +264,47 @@ def s_stat(s, ctx, t) -> str:
     return bignum({"number": s["stat"], "caption": s["caption"], "source": s.get("source"), "label": s.get("label")}, ctx, t)
 
 
+# ---- grid-variety tiles (Dec 21): an image-led tile and a type-led tile ----------------------------
+def photo(s, ctx, t) -> str:
+    """Full-bleed image (a real photo, or a real site screen shown edge to edge) with little or no text.
+    The label and wordmark sit on a soft scrim at the bottom so a site's own nav bar at the top stays clean."""
+    a = s.get("artwork") or {}
+    img = f'<div style="position:absolute;inset:0">{_img(ctx.get("art_url"), a.get("focus", "50% 0%"), a.get("fit", "cover"))}</div>'
+    head = s.get("headline")
+    reach = 52 if head else 30
+    light = s.get("scrim_color") == "light" and not head          # light photos/sites: a mist scrim and the ink wordmark
+    rgb = "244,249,249" if light else "8,12,12"
+    k = s.get("scrim", .94 if light else .9)
+    scrim = (f'<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba({rgb},{k}) 0%,rgba({rgb},{k * .8}) 9%,'
+             f'rgba({rgb},0) {reach}%)"></div>')
+    logo = ctx["logo_url"] if light else (ctx.get("logo_light") or ctx["logo_url"])
+    words = ""
+    if head:
+        words = (f'<div style="position:relative;color:#FFFFFF;margin-bottom:34px">' + H(head, s.get("headline_size", 96), 0, t, dict(ctx, theme="black"))
+                 + (f'<div style="position:relative;margin-top:22px;width:880px;font-size:34px;line-height:1.35;color:#E3EAEA">'
+                    f'{esc(s["sub"])}</div>' if s.get("sub") else "") + '</div>')
+    pill = (f'<div style="{L.mono("#F4F9F9", 18)};letter-spacing:.12em;background:rgba(12,32,39,.82);padding:10px 16px;'
+            f'border-radius:30px">{esc(s["badge"])}</div>') if s.get("badge") else "<div></div>"
+    bar = (f'<div style="position:relative;display:flex;align-items:center;justify-content:space-between">{pill}'
+           f'<img src="{logo}" style="height:40px;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))"></div>')
+    return img + scrim + '<div style="flex:1"></div>' + words + bar
+
+
+def poster(s, ctx, t) -> str:
+    """Type as the image: 2-6 huge words filling the tile. For grid rhythm between screen and photo tiles."""
+    kicker = (f'<div style="position:relative;{L.mono(t["lab"], 24)}">{esc(s["kicker"])}</div>') if s.get("kicker") else ""
+    return (top(dict(s, label=s.get("label", "")), ctx, t) + '<div style="flex:1"></div>' + kicker
+            + H(s["headline"], s.get("headline_size", 176), 24 if kicker else 0, t, ctx)
+            + sub(s.get("sub"), t, 40, 40) + '<div style="flex:1.2"></div>'
+            + (f'<div style="position:relative;{L.mono(t["fg"], 22)}">{esc(s["footer"])}</div>' if s.get("footer") else "")
+            + rail(ctx, t))
+
+
 LAYOUTS = {"screen-cover": screen_cover, "annotate": annotate, "split": split, "flow": flow, "browser": browser_layout,
-           "bignum": bignum, "versus": versus, "quote": quote}
+           "bignum": bignum, "versus": versus, "quote": quote,
+           "photo": photo, "poster": poster}
 STUDIO_BASE = {"cover": s_cover, "content": s_content, "close": s_close, "single": s_cover, "stat": s_stat}
 REQUIRED = {"screen-cover": ("headline",), "annotate": ("title",), "split": ("title",), "flow": ("title",), "browser": ("title",),
-            "bignum": ("number", "caption"), "versus": ("title",), "quote": ("quote",)}
-NEEDS_ART = ("screen-cover", "annotate", "browser")
+            "bignum": ("number", "caption"), "versus": ("title",), "quote": ("quote",),
+            "photo": (), "poster": ("headline",)}
+NEEDS_ART = ("screen-cover", "annotate", "browser", "photo")

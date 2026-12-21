@@ -1,0 +1,79 @@
+{
+  "slug": "tenth-parish-drop",
+  "title": "Tenth Parish: a drop site built loud",
+  "series": "Concept builds",
+  "topic": "Prove: the Tenth Parish streetwear concept site, image-led grid tile",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "hero",
+      "existing": "../../brand/captures/concepts/tenth-parish/m-hero.jpg"
+    },
+    {
+      "id": "sec",
+      "existing": "../../brand/captures/concepts/tenth-parish/m-section.jpg"
+    },
+    {
+      "id": "feat",
+      "existing": "../../brand/captures/concepts/tenth-parish/m-feature-1.jpg"
+    },
+    {
+      "id": "desk",
+      "existing": "../../brand/captures/concepts/tenth-parish/d-hero.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "hero",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build"
+    },
+    {
+      "layout": "browser",
+      "title": "A streetwear drop\nshould feel *loud.*",
+      "artwork": {
+        "asset": "desk"
+      },
+      "url": "tenthparish.concept",
+      "badge": "Concept build"
+    },
+    {
+      "layout": "flow",
+      "title": "Drop, story,\nshop.",
+      "screens": [
+        "hero",
+        "sec",
+        "feat"
+      ],
+      "steps": [
+        "The drop",
+        "The story",
+        "The pieces"
+      ],
+      "badge": "Concept build"
+    },
+    {
+      "layout": "close",
+      "headline": "Your brand has a voice.\nYour site should *too.*",
+      "sub": "Concept project, designed by AERELO.",
+      "cta": "Link in bio"
+    }
+  ],
+  "caption": "Built on the block. Worn everywhere.\n\nTenth Parish is a made-up streetwear label, so we built it the site a drop deserves: loud type, a countdown feel, and the pieces one tap away on a phone.\n\nConcept project, designed by AERELO. Not client work.\n\nSend this to the friend with the clothing brand.",
+  "hashtags": "#AERELO #WebDesign #StreetwearJamaica #JamaicaBusiness",
+  "sources": [
+    "Screens: Tenth Parish concept build, Portfolio repo social-kit/captures"
+  ]
+}

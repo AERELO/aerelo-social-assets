@@ -42,7 +42,7 @@ dots = GEN.dots
 
 FORMATS = {"portrait": (1080, 1350), "square": (1080, 1080), "story": (1080, 1920)}
 LAYOUTS = ("cover", "content", "stat", "close", "single", "chat", "phone", "checklist",
-           "screen-cover", "annotate", "split", "flow", "browser", "bignum", "versus", "quote")
+           "screen-cover", "annotate", "split", "flow", "browser", "bignum", "versus", "quote", "photo", "poster")
 THEMES = tuple(TH)                      # night, paper, black, mist, teal
 FONT_DIR = TOOLS / "node_modules" / "@fontsource"
 FONT_FILES = [

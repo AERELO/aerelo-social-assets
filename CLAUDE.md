@@ -23,6 +23,8 @@ Aiden's latest message, then aerelo.dev, then the Notion price list outrank it.
   `versus`, `quote` (see `tools/social/README.md`). Real product screens live in `brand/captures/` (Bookings demo shops Fade Factory,
   Lush Locks, Blue Mahoe with sample data; 7 concept sites). Bookings dashboard screens need a "demo" badge, concept screens a
   "concept" badge/label; `validate` enforces it. Hooks, formats, captions and the idea bank: **`brand/content-bank.md`**.
+- **Grid rhythm:** first slides alternate image (`photo`), screen and type (`poster` etc.) tiles; run `social.py grid` on the week's
+  posts before asking for approval and show Aiden the grid preview with the posts.
 - Statics can still use `templates/static/carousel_single_generator.py`; Reels use `templates/video/` (run `audit2.py` before rendering).
 - Brand source of truth is the Project docs (`aerelo-design-theme.md`, `aerelo-design-system.md`, `aerelo-production-workflow.md`);
   company name in copy is **AERELO**.

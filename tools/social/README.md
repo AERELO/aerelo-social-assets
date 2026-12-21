@@ -74,7 +74,10 @@ content/<slug>/
   Layouts (any style, studio look): `screen-cover` (`headline`, `sub?`, `device` phone|browser, `artwork`), `annotate` (`title`, `artwork`,
   `pins: [{x, y, text}]` in %, up to 4, `device?`), `split` (`title`, `lead?`, `left`/`right`: `{label, text}` or `{label, asset}`),
   `flow` (`title`, `screens`: 2–4 asset ids, `steps`, `phone_width?`), `browser` (`title`, `artwork`, `url?`), `bignum` (`number`,
-  `caption`, `source?`), `versus` (`title`, `left`, `right`, `prompt?`), `quote` (`quote`, `by?`). Every slide can take `badge`.
+  `caption`, `source?`), `versus` (`title`, `left`, `right`, `prompt?`), `quote` (`quote`, `by?`), `photo` (full-bleed `artwork`, `badge?`,
+  `headline?`, `scrim_color: light`), `poster` (`headline`, `kicker?`, `footer?`). Every slide can take `badge`.
+- `social.py grid <slug> ... [--labels] [--out]` (FREE): the profile grid, newest first, from each post's rendered slide 1 cropped to
+  the 3:4 grid tile; flags neighbours with the same tile kind (image/screen/type) or ground. See `brand/content-bank.md`, "The grid".
 - **Honesty badges (enforced by `validate`):** a slide showing `brand/captures/bookings/` dashboard/desktop screens needs a `badge` containing
   "demo"; a slide showing `brand/captures/concepts/` needs a `badge` or `label` containing "concept".
 - Content-engine keys (`brand/content-engine.md`): `pillar` (teach|show|prove|offer|local), `post_format` (carousel|single|reel), `hashtags`

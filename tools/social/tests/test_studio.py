@@ -67,6 +67,24 @@ class Studio(unittest.TestCase):
         self.assertIn("4 taps.", html)
         self.assertNotIn("*", html)
 
+    def test_grid_rhythm(self):
+        ok = [("a", "screen", "black"), ("b", "type", "teal"), ("c", "image", "photo"),
+              ("d", "type", "mist"), ("e", "image", "photo"), ("f", "screen", "black")]
+        self.assertEqual(soc.grid_problems(ok), [])
+        bad = [("a", "screen", "black"), ("b", "screen", "mist"), ("c", "type", "black"), ("d", "type", "black")]
+        probs = soc.grid_problems(bad)
+        self.assertTrue(any("a and b" in p for p in probs))          # side by side, same kind
+        self.assertTrue(any("a and d" in p for p in probs))          # stacked, same ground
+        self.assertEqual(soc.grid_tile({"brand": {"theme": "mist"}, "slides": [{"layout": "photo"}]}), ("image", "photo"))
+
+    def test_photo_and_poster_layouts(self):
+        self.assertIn("photo", lay.LAYOUTS)
+        self.assertIn("poster", lay.LAYOUTS)
+        s = {"layout": "photo", "artwork": {"asset": "a0"}, "badge": "Concept build"}
+        self.assertFalse([e for e in self.errs(post(s, CONCEPT)) if "slide 1" in e])
+        p = {"layout": "poster", "headline": "Instagram is not your *website.*"}
+        self.assertFalse([e for e in self.errs(post(p)) if "slide 1" in e])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,47 @@
+{
+  "slug": "instagram-isnt-your-website",
+  "title": "Instagram is not your website",
+  "series": "Owner questions",
+  "topic": "Teach: why a site and Instagram do different jobs; type-led grid tile",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "needs-review",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "mist"
+  },
+  "assets": [],
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Owner questions",
+      "headline": "Instagram\nis not your\n*website.*",
+      "footer": "Swipe →"
+    },
+    {
+      "layout": "content",
+      "title": "You don't own\nthe *feed.*",
+      "lead": "The app decides who sees each post. Your site is there every time someone looks you up."
+    },
+    {
+      "layout": "content",
+      "title": "Prices in a\n*highlight* are hard\nto find.",
+      "lead": "Hours in a caption, prices in a story from March. A site puts them where people expect them."
+    },
+    {
+      "layout": "content",
+      "title": "Keep both.\nGive each a *job.*",
+      "lead": "Instagram makes people want to come. Your site answers the questions and takes the booking."
+    },
+    {
+      "layout": "close",
+      "headline": "Save this for the next\n“just use Instagram.”",
+      "cta": "Save it"
+    }
+  ],
+  "caption": "\"I don't need a website, I have Instagram.\" We hear it every week.\n\nInstagram is where people fall for your work. Your website is where they check your prices, your hours and where you are, then book. One doesn't replace the other.\n\nSave this for the next time someone says \"just use Instagram\".",
+  "hashtags": "#AERELO #SmallBusinessTips #WebDesign #JamaicaBusiness",
+  "sources": []
+}

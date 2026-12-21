@@ -25,6 +25,17 @@ Use one per post. Rotate; never two of the same pattern in a row. `*stars*` mark
 
 Slide 2 re-hooks: the stakes, a real scene (`chat`), or the first screen. Never "Let's dive in".
 
+## The grid (what the profile looks like, not just the post)
+Aiden, Dec 21: the grid must not look like one template repeated. Every first slide is one of three tile kinds:
+- **image**: `photo`, a full-bleed real photo or a real site screen edge to edge, with almost no text (concept sites, Aiden's own photos).
+- **screen**: a product screen in a device (`screen-cover`, `flow`, `browser`, `annotate`, `phone`, `split`).
+- **type**: words as the image (`poster`, `quote`, `bignum`, `cover`/`single`, `versus`, `checklist`).
+Rules: neighbours (side by side or stacked) differ in kind and in ground; aim for about a third of each kind; image tiles carry
+no headline (the caption's first line is the hook). Check with `social.py grid <newest> ... <oldest>` before scheduling a week; it
+renders the 3:4 tiles the profile shows and flags rhythm clashes. Real photos (Aiden's desk, builds on a laptop, Kingston streets,
+shops we've built for, with permission) are the best image tiles; ask him for them. AI artwork per `brand/art-direction.md` can fill
+image tiles too (generated on his computer).
+
 ## Format menu (layout → when to use it)
 Set `"style": "studio"` for the new look (top bar, gold progress rail, no orbit). Layouts work in both styles unless noted.
 
@@ -41,6 +52,8 @@ Set `"style": "studio"` for the new look (top bar, gold progress rail, no orbit)
 | `chat` | The DM scene that shows the problem | see README |
 | `phone` | One real screenshot in a frame | `existing` asset |
 | `checklist` | Save-this summary, second-last slide | see README |
+| `photo` | Image-led grid tile: a real photo or a site screen full-bleed | an asset, `badge?`, `scrim_color: light` on light images |
+| `poster` | Type-led grid tile: 2–6 huge words | `headline`, `kicker?`, `footer?` |
 
 ## Real screens we have (`brand/captures/`)
 - **`bookings/`** – captured from the Bookings app running locally with the three demo shops and seeded **sample** data:

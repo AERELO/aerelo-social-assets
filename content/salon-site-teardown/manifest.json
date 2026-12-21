@@ -25,20 +25,19 @@
   ],
   "slides": [
     {
-      "layout": "screen-cover",
-      "label": "Site teardown",
-      "headline": "This salon site\nanswers 3 questions\n*before you scroll.*",
-      "headline_size": 96,
+      "layout": "photo",
       "artwork": {
-        "asset": "hero"
+        "asset": "hero",
+        "focus": "50% 0%"
       },
-      "device_width": 500,
-      "badge": "Concept build · not a client"
+      "badge": "Concept build · site teardown",
+      "theme": "mist",
+      "scrim_color": "light"
     },
     {
       "layout": "annotate",
-      "title": "1. What do I get?\n2. Is it for me?\n3. How do I book?",
-      "title_size": 64,
+      "title": "This salon site answers\n*3 questions* first.",
+      "title_size": 60,
       "artwork": {
         "asset": "hero"
       },
