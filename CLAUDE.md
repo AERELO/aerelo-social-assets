@@ -14,7 +14,8 @@ Aiden's latest message, then aerelo.dev, then the Notion price list outrank it.
   Those manifests get the content-engine checks in `social.py validate` (hashtags, caption, concept label, sourced stats, live prices
   from `brand/pricing.json` only, coming-soon wording). Older manifests without `pillar` keep the old rules.
 - **Visual layouts** for "one real visual per post": `chat` (message thread), `phone` (a real screenshot in a phone frame, `existing`
-  asset, never faked), `checklist` (save-this card). Grounds: `black` (product/demos), `mist` (education), `teal` (promo), plus `night`/`paper`.
+  asset, never faked), `checklist` (save-this card). Grounds: `black` (product/demos), `mist` (education), `teal` (promo), plus `night`/`paper`, and the social palette
+  `ink`, `lagoon`, `hibiscus`, `sand`, `seaglass`, `blush`, `sun` (see the brief; `sun` at most 1 tile in 9).
 - **Publishing:** Zernio, Instagram account `aerelo.dev`, ID `6b1855d8fc7fee4a6e9eee9b`. Only after Aiden says yes in his own words: set
   `"status": "approved"`, push the exports, then `social.py publish-plan <slug> --at "YYYY-MM-DD HH:MM"` for the exact `posts_create`
   arguments and Notion row. Scheduling, publishing, editing/deleting posts, and replying to comments or DMs all need his yes.

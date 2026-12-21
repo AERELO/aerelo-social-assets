@@ -67,6 +67,12 @@ class Studio(unittest.TestCase):
         self.assertIn("4 taps.", html)
         self.assertNotIn("*", html)
 
+    def test_social_palette(self):
+        for t in ("ink", "lagoon", "hibiscus", "sand", "seaglass", "blush", "sun"):
+            self.assertIn(t, lay.THEMES)
+        self.assertIn("sun", lay.LIGHT_THEMES)
+        self.assertEqual(lay.TH["sun"]["gold"], "#0C2027")        # gold ground: the rail/pins switch to ink
+
     def test_grid_rhythm(self):
         ok = [("a", "screen", "black"), ("b", "type", "teal"), ("c", "image", "photo"),
               ("d", "type", "mist"), ("e", "image", "photo"), ("f", "screen", "black")]

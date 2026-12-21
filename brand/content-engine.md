@@ -67,6 +67,11 @@ Company name in copy stays **AERELO** (repo rule; the validator rejects "AERELO 
 | `paper` | #F7F5F0 | Legacy light ground |
 | `teal` | #08808D | Full-bleed promo / "big moment" posts |
 
+**Social palette** (Aiden, Dec 21: the feed may range wider than the site, as long as it stays close to the brand). Extra grounds
+built around teal, ink and gold: `ink` #0C2027, `lagoon` #0F4C52, `hibiscus` #6E2433 (dark, gold accent) and `sand` #EFE6D6,
+`seaglass` #D5EBE6, `blush` #F4E1DC (light, teal or wine accent), `sun` #F5C13A (gold as the ground, ink accent; at most 1 tile in 9).
+Brand grounds (black, mist, teal) stay roughly half the grid; photo tiles bring the work's own colours. Sample: `brand/social-palette.png`.
+
 Ink #0C2027 is text on light grounds; White #FFFFFF for panels and device frames. **Gold #F5C13A is the one accent** on every ground
 (a word, number, button, price tag, the orbit dot), never more than ~10% of a frame. Rotate Black / Mist / Teal across the grid.
 Type: Jost Light headlines (72–110 px on 1080), Outfit body, DM Mono caps for labels and counters.

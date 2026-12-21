@@ -36,14 +36,28 @@ TH.update({
                  logo="aerelo-mark-small-light.svg", dim="#A9D6DB", num="#F4F9F9", rule="rgba(244,249,249,.24)",
                  btnt="#121515"),
 })
-LIGHT_THEMES = ("paper", "mist")
+# Social palette (Aiden, Dec 21): wider grounds for the feed, all built around the brand teal, ink and gold.
+# "acc" is the accent for *stars* words and numbers; "gold" replaces the gold rail/pins/buttons where gold is the ground.
+_DARK = dict(GEN.TH["night"], num="#F5C13A")
+_PAPER = dict(GEN.TH["paper"], logo="aerelo-mark-small-ink.svg")
+TH.update({
+    "ink": dict(_DARK, bg="#0C2027", sub="#BFD3D6", lab="#9FB9BD", dim="#7F9DA2", rule="rgba(244,249,249,.18)"),
+    "lagoon": dict(_DARK, bg="#0F4C52", sub="#CFE5E7", lab="#A9CDD1", dim="#8FBBC0", rule="rgba(244,249,249,.22)"),
+    "hibiscus": dict(_DARK, bg="#6E2433", sub="#F1D9DD", lab="#E2B9C0", dim="#C99AA3", rule="rgba(244,249,249,.22)"),
+    "sand": dict(_PAPER, bg="#EFE6D6", sub="#4A4F4C", lab="#5E5A50", rule="rgba(12,32,39,.16)", acc="#0A6E78"),
+    "seaglass": dict(_PAPER, bg="#D5EBE6", sub="#33504F", lab="#3F5E5C", rule="rgba(12,32,39,.16)", acc="#066B76"),
+    "blush": dict(_PAPER, bg="#F4E1DC", sub="#56403F", lab="#6E4E4C", rule="rgba(12,32,39,.14)", acc="#9B3446"),
+    "sun": dict(_PAPER, bg="#F5C13A", fg="#0C2027", sub="#2E3A33", lab="#3A3A2A", rule="rgba(12,32,39,.22)", acc="#0C2027",
+                gold="#0C2027", on_gold="#F5C13A", num="#0C2027"),
+})
+LIGHT_THEMES = ("paper", "mist", "sand", "seaglass", "blush", "sun")
 mono = GEN.mono
 dots = GEN.dots
 
 FORMATS = {"portrait": (1080, 1350), "square": (1080, 1080), "story": (1080, 1920)}
 LAYOUTS = ("cover", "content", "stat", "close", "single", "chat", "phone", "checklist",
            "screen-cover", "annotate", "split", "flow", "browser", "bignum", "versus", "quote", "photo", "poster")
-THEMES = tuple(TH)                      # night, paper, black, mist, teal
+THEMES = tuple(TH)                      # night, paper, black, mist, teal + social palette (ink, lagoon, hibiscus, sand, seaglass, blush, sun)
 FONT_DIR = TOOLS / "node_modules" / "@fontsource"
 FONT_FILES = [
     ("Jost", 300, "jost/files/jost-latin-300-normal.woff2"),

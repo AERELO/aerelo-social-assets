@@ -1,0 +1,24 @@
+{
+  "slug": "social-palette",
+  "title": "Social palette sample (not a post)",
+  "topic": "Reference: the wider social grounds from Dec 21, one tile each. Not for publishing.",
+  "status": "reference",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {"name": "AERELO", "theme": "ink"},
+  "assets": [],
+  "slides": [
+    {"layout": "poster", "theme": "ink", "kicker": "Ink · #0C2027", "headline": "Your site,\n*open all night.*"},
+    {"layout": "bignum", "theme": "lagoon", "label": "Lagoon · #0F4C52", "number": "11 pm", "caption": "When the *\u201chow much?\u201d* DMs come in."},
+    {"layout": "quote", "theme": "hibiscus", "label": "Hibiscus · #6E2433", "quote": "\u201cYou can fit me in *Saturday?*\u201d", "by": "Every Friday DM"},
+    {"layout": "poster", "theme": "sand", "kicker": "Sand · #EFE6D6", "headline": "Words come\nbefore *design.*"},
+    {"layout": "versus", "theme": "seaglass", "label": "Seaglass · #D5EBE6", "title": "Which one is\nin your bio?",
+     "left": {"label": "DM to book", "text": "Every booking starts a chat."}, "right": {"label": "Book online", "text": "They pick a free time."}},
+    {"layout": "poster", "theme": "blush", "kicker": "Blush · #F4E1DC", "headline": "Polished site.\n*Unhurried* booking."},
+    {"layout": "poster", "theme": "sun", "kicker": "Sun · #F5C13A · 1 in 9 tiles max", "headline": "Something new\nis *on the way.*"},
+    {"layout": "poster", "theme": "teal", "kicker": "Teal · brand", "headline": "Above the\n*ordinary.*"},
+    {"layout": "close", "theme": "ink", "headline": "Same brand.\n*More range.*", "cta": "Link in bio"}
+  ],
+  "caption": "Reference only.",
+  "hashtags": "#AERELO"
+}

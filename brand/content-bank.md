@@ -30,6 +30,7 @@ Aiden, Dec 21: the grid must not look like one template repeated. Every first sl
 - **image**: `photo`, a full-bleed real photo or a real site screen edge to edge, with almost no text (concept sites, Aiden's own photos).
 - **screen**: a product screen in a device (`screen-cover`, `flow`, `browser`, `annotate`, `phone`, `split`).
 - **type**: words as the image (`poster`, `quote`, `bignum`, `cover`/`single`, `versus`, `checklist`).
+Grounds come from the social palette in `brand/content-engine.md` (brand grounds about half, `sun` at most 1 in 9).
 Rules: neighbours (side by side or stacked) differ in kind and in ground; aim for about a third of each kind; image tiles carry
 no headline (the caption's first line is the hook). Check with `social.py grid <newest> ... <oldest>` before scheduling a week; it
 renders the 3:4 tiles the profile shows and flags rhythm clashes. Real photos (Aiden's desk, builds on a laptop, Kingston streets,

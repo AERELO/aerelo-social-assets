@@ -23,7 +23,7 @@ from __future__ import annotations
 import layouts as L
 
 GOLD = "#F5C13A"
-LIGHT = ("paper", "mist")
+LIGHT = L.LIGHT_THEMES
 
 
 def esc(s) -> str:
@@ -31,7 +31,10 @@ def esc(s) -> str:
 
 
 def _panel(ctx) -> str:
-    return {"mist": "#FFFFFF", "paper": "#FFFFFF", "teal": "#0A7581", "black": "#151919"}.get(ctx["theme"], "#1A1F1F")
+    fixed = {"mist": "#FFFFFF", "paper": "#FFFFFF", "teal": "#0A7581", "black": "#151919", "night": "#1A1F1F"}
+    if ctx["theme"] in fixed:
+        return fixed[ctx["theme"]]
+    return "rgba(255,255,255,.72)" if ctx["theme"] in LIGHT else "rgba(255,255,255,.07)"
 
 
 def _shadow(ctx, k=1.0) -> str:
@@ -96,7 +99,7 @@ def rail(ctx, t) -> str:
     if ctx.get("style") != "studio":
         return L.foot(t, "", ctx["logo_url"])
     n, i = ctx["n"], ctx["i"]
-    segs = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{GOLD if k <= i else t["rule"]}"></div>' for k in range(n))
+    segs = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{t.get("gold", GOLD) if k <= i else t["rule"]}"></div>' for k in range(n))
     return f'<div style="position:relative;display:flex;gap:8px;margin-top:20px">{segs}</div>'
 
 
@@ -109,7 +112,7 @@ def hook(text) -> str:
 
 
 def H(text, size, top, t, ctx) -> str:
-    acc = "#066B76" if ctx["theme"] in LIGHT else GOLD
+    acc = t.get("acc") or ("#066B76" if ctx["theme"] in LIGHT else GOLD)
     return (f'<h2 style="position:relative;margin:{top}px 0 0;font-family:Jost;font-weight:300;font-size:{size}px;line-height:1.02;'
             f'letter-spacing:-.015em"><style>.acc{{color:{acc}}}</style>{hook(text)}</h2>')
 
@@ -145,7 +148,7 @@ def annotate(s, ctx, t) -> str:
     browser_dev = s.get("device") == "browser"
     marks = "".join(
         f'<div style="position:absolute;left:{p["x"]}%;top:{p["y"]}%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;'
-        f'background:{GOLD};color:#121515;font-family:Outfit;font-weight:400;font-size:24px;display:flex;align-items:center;justify-content:center;'
+        f'background:{t.get("gold", GOLD)};color:{t.get("on_gold", "#121515")};font-family:Outfit;font-weight:400;font-size:24px;display:flex;align-items:center;justify-content:center;'
         f'box-shadow:0 0 0 8px rgba(245,193,58,.28);z-index:2">{k + 1}</div>' for k, p in enumerate(pins))
     notes = "".join(
         f'<div style="position:relative;display:flex;gap:20px;align-items:flex-start;padding:18px 0;{"border-top:1px solid " + t["rule"] if k else ""}">'
@@ -165,9 +168,9 @@ def annotate(s, ctx, t) -> str:
 
 def _side(d, ctx, t, url, hot) -> str:
     light = ctx["theme"] in LIGHT
-    border = f"3px solid {GOLD}" if hot else f"1px solid {t['rule']}"
-    lab_col = ("#121515" if hot else t["lab"])
-    lab_bg = GOLD if hot else "transparent"
+    border = "3px solid " + t.get("gold", GOLD) if hot else f"1px solid {t['rule']}"
+    lab_col = (t.get("on_gold", "#121515") if hot else t["lab"])
+    lab_bg = t.get("gold", GOLD) if hot else "transparent"
     inner = (f'<div style="position:relative;flex:1;border-radius:14px;overflow:hidden;background:#fff;min-height:0">{_img(url, d.get("focus", "50% 0%"))}</div>'
              if url else
              f'<div style="position:relative;flex:1;font-size:{d.get("size", 36)}px;line-height:1.3;{"opacity:.62;" if not hot else ""}">{esc(d.get("text", ""))}</div>')
@@ -211,7 +214,7 @@ def browser_layout(s, ctx, t) -> str:
 
 
 def bignum(s, ctx, t) -> str:
-    col = s.get("color") or ("#066B76" if ctx["theme"] in LIGHT else GOLD)
+    col = s.get("color") or t.get("acc") or ("#066B76" if ctx["theme"] in LIGHT else GOLD)
     return (top(s, ctx, t) + '<div style="flex:1"></div>'
             + f'<div style="position:relative;font-family:Jost;font-weight:300;font-size:{s.get("number_size", 340)}px;line-height:.9;'
               f'letter-spacing:-.04em;color:{col}">{esc(s["number"])}</div>'
@@ -253,7 +256,7 @@ def s_content(s, ctx, t) -> str:
 
 
 def s_close(s, ctx, t) -> str:
-    btn = (f'<div style="position:relative;align-self:flex-start;margin-top:56px;background:{GOLD};color:#121515;font-size:38px;'
+    btn = (f'<div style="position:relative;align-self:flex-start;margin-top:56px;background:{t.get("gold", GOLD)};color:{t.get("on_gold", "#121515")};font-size:38px;'
            f'padding:28px 54px;border-radius:60px">{esc(s.get("cta", "Message us to begin"))}</div>')
     return (top(s, ctx, t) + '<div style="flex:1"></div>' + H(s["headline"], s.get("headline_size", 104), 0, t, ctx)
             + sub(s.get("sub"), t, 30, 40) + btn + '<div style="flex:1.2"></div>'
