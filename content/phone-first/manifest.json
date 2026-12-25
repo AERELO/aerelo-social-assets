@@ -1,21 +1,77 @@
 {
-  "slug": "phone-first", "title": "Check your site on your phone first", "series": "Websites, plainly",
+  "slug": "phone-first",
+  "title": "Check your site on your phone first",
+  "series": "Websites, plainly",
   "topic": "Teach: most visitors see your site on a phone; four checks to run on your own phone; concept site examples",
-  "pillar": "teach", "post_format": "carousel", "status": "draft", "style": "studio", "concept": true, "format": "portrait",
-  "brand": { "name": "AERELO", "theme": "seaglass" },
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "seaglass"
+  },
   "assets": [
-    { "id": "pim", "existing": "../../brand/captures/concepts/pimento-coal-v2/m-hero.jpg" },
-    { "id": "fade", "existing": "../../brand/captures/concepts/fade-factory/m-hero.jpg" },
-    { "id": "harb", "existing": "../../brand/captures/concepts/harbourview/m-hero.jpg" }
+    {
+      "id": "pim",
+      "existing": "../../brand/captures/concepts/pimento-coal-v2/m-hero.jpg"
+    },
+    {
+      "id": "fade",
+      "existing": "../../brand/captures/concepts/fade-factory/m-hero.jpg"
+    },
+    {
+      "id": "harb",
+      "existing": "../../brand/captures/concepts/harbourview/m-hero.jpg"
+    }
   ],
   "slides": [
-    { "layout": "poster", "kicker": "Before you redesign anything", "headline": "Open your site\n*on your phone.*", "headline_size": 140, "footer": "4 checks →" },
-    { "layout": "flow", "title": "Built for the\n*small screen first.*", "screens": ["pim", "fade", "harb"], "steps": ["Grill", "Barber", "Dentist"], "badge": "Concept builds" },
-    { "layout": "checklist", "title": "On your phone,\ncheck that:", "items": ["You can see what you do without scrolling", "The book or call button is on the first screen", "You can read it without zooming", "Nothing pops up and covers the page"], "theme": "ink" },
-    { "layout": "close", "headline": "Failed one?\n*That's the fix.*", "sub": "Want a second pair of eyes? Get a free website audit. Link in bio.", "cta": "Get a free website audit" }
+    {
+      "layout": "poster",
+      "kicker": "Before you redesign anything",
+      "headline": "Open your site\n*on your phone.*",
+      "headline_size": 140,
+      "footer": "4 checks →"
+    },
+    {
+      "layout": "flow",
+      "title": "Built for the\n*small screen first.*",
+      "screens": [
+        "pim",
+        "fade",
+        "harb"
+      ],
+      "steps": [
+        "Grill",
+        "Barber",
+        "Dentist"
+      ],
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "checklist",
+      "title": "On your phone,\ncheck that:",
+      "items": [
+        "You can see what you do without scrolling",
+        "The book or call button is on the first screen",
+        "You can read it without zooming",
+        "Nothing pops up and covers the page"
+      ],
+      "theme": "ink"
+    },
+    {
+      "layout": "close",
+      "headline": "Failed one?\n*That's the fix.*",
+      "sub": "Want a second pair of eyes? Get a free website audit. Link in bio.",
+      "cta": "Get a free website audit"
+    }
   ],
   "caption": "Before you redesign anything, open your own site on your phone.\n\nCan you tell what you do without scrolling? Is the book or call button on the first screen? Can you read it without zooming? Does anything pop up and cover the page? Whatever fails is your first fix.\n\nThe examples are our own concept sites. Concept projects, designed by AERELO. Not client work.\n\nWant a second pair of eyes? Get a free website audit. Link in bio.",
   "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
-  "sources": ["Screens: AERELO website concept builds (Pimento & Coal, Fade Factory, Harbourview Dental), hustleacademy-site commit a67e93e, captured Dec 25 2026"],
+  "sources": [
+    "Screens: AERELO website concept builds (Pimento & Coal, Fade Factory, Harbourview Dental), hustleacademy-site commit a67e93e, captured Dec 25 2026"
+  ],
   "planned_slot": "Mon 2027-01-04 12:00 (Jamaica)"
 }

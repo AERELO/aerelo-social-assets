@@ -1,23 +1,91 @@
 {
-  "slug": "booking-isnt-one-size", "title": "Booking isn't one size", "series": "Concept builds",
+  "slug": "booking-isnt-one-size",
+  "title": "Booking isn't one size",
+  "series": "Concept builds",
   "topic": "Prove/teach: a villa books dates, a grill books a table, a salon and a barber book a person; concept sites plus the AERELO Bookings demo",
-  "pillar": "prove", "post_format": "carousel", "status": "draft", "style": "studio", "concept": true, "format": "portrait",
-  "brand": { "name": "AERELO", "theme": "ink" },
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "ink"
+  },
   "assets": [
-    { "id": "villa", "existing": "../../brand/captures/concepts/driftwood-v2/m-hero.jpg" },
-    { "id": "grill", "existing": "../../brand/captures/concepts/pimento-coal-v2/m-reserve.jpg" },
-    { "id": "salon", "existing": "../../brand/captures/concepts/crown-cove-v2/m-bookbar.jpg" },
-    { "id": "barber", "existing": "../../brand/captures/bookings/phone-fade-factory-2-barber.jpg" }
+    {
+      "id": "villa",
+      "existing": "../../brand/captures/concepts/driftwood-v2/m-hero.jpg"
+    },
+    {
+      "id": "grill",
+      "existing": "../../brand/captures/concepts/pimento-coal-v2/m-reserve.jpg"
+    },
+    {
+      "id": "salon",
+      "existing": "../../brand/captures/concepts/crown-cove-v2/m-bookbar.jpg"
+    },
+    {
+      "id": "barber",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-2-barber.jpg"
+    }
   ],
   "slides": [
-    { "layout": "photo", "artwork": { "asset": "villa", "focus": "50% 0%" }, "badge": "Concept build · Driftwood Villas" },
-    { "layout": "content", "title": "Booking isn't\n*one size.*", "lead": "A villa sells nights. A grill sells a table at 7:30. A salon or a barber sells time with one person. The booking should ask the right question first." },
-    { "layout": "split", "title": "Dates vs a table.", "left": { "label": "Villa: pick dates", "asset": "villa", "focus": "50% 60%" }, "right": { "label": "Grill: pick a time", "asset": "grill", "focus": "50% 40%" }, "badge": "Concept builds" },
-    { "layout": "split", "title": "A person, first.", "left": { "label": "Salon: service, stylist", "asset": "salon", "focus": "50% 100%" }, "right": { "label": "Barber: pick your barber", "asset": "barber", "focus": "50% 0%" }, "badge": "Concept build + demo shop" },
-    { "layout": "close", "headline": "What should your\nbooking *ask first?*", "sub": "Book a free call and we'll work it out with you. Link in bio.", "cta": "Book a free call" }
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "villa",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build · Driftwood Villas"
+    },
+    {
+      "layout": "content",
+      "title": "Booking isn't\n*one size.*",
+      "lead": "A villa sells nights. A grill sells a table at 7:30. A salon or a barber sells time with one person. The booking should ask the right question first."
+    },
+    {
+      "layout": "split",
+      "title": "Dates vs a table.",
+      "left": {
+        "label": "Villa: pick dates",
+        "asset": "villa",
+        "focus": "50% 60%"
+      },
+      "right": {
+        "label": "Grill: pick a time",
+        "asset": "grill",
+        "focus": "50% 40%"
+      },
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "split",
+      "title": "A person, first.",
+      "left": {
+        "label": "Salon: service, stylist",
+        "asset": "salon",
+        "focus": "50% 100%"
+      },
+      "right": {
+        "label": "Barber: pick your barber",
+        "asset": "barber",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build + demo shop"
+    },
+    {
+      "layout": "close",
+      "headline": "What should your\nbooking *ask first?*",
+      "sub": "Book a free call and we'll work it out with you. Link in bio.",
+      "cta": "Book a free call"
+    }
   ],
   "caption": "Booking isn't one size.\n\nA villa sells nights, so it asks for dates. A grill sells a table, so it asks how many and what time. A salon or a barber sells time with a person, so it asks who you want. Get the first question right and booking feels easy.\n\nVilla, grill and salon are our concept sites. Concept projects, designed by AERELO. Not client work. The barber screen is AERELO Bookings with a demo shop.\n\nWhat should your booking ask first? Book a free call. Link in bio.",
   "hashtags": "#AERELO #WebDesign #OnlineBooking #JamaicaBusiness",
-  "sources": ["Screens: AERELO website concept builds (Driftwood Villas, Pimento & Coal, Crown & Cove), hustleacademy-site a67e93e, captured Dec 25 2026; AERELO Bookings Fade Factory demo shop, captured Dec 21 2026"],
+  "sources": [
+    "Screens: AERELO website concept builds (Driftwood Villas, Pimento & Coal, Crown & Cove), hustleacademy-site a67e93e, captured Dec 25 2026; AERELO Bookings Fade Factory demo shop, captured Dec 21 2026"
+  ],
   "planned_slot": "Wed 2027-01-06 18:00 (Jamaica)"
 }
