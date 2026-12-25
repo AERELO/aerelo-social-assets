@@ -1,0 +1,34 @@
+{
+  "slug": "reopening-after-the-holidays",
+  "publish_at_jamaica": "2027-01-01T09:00:00-05:00",
+  "publish_at_utc": "2027-01-01T14:00:00+00:00",
+  "computed_at_utc": "2026-12-25T03:35:57.213819+00:00",
+  "zernio_posts_create": {
+    "platform": "instagram",
+    "account_id": "6b1855d8fc7fee4a6e9eee9b",
+    "content": "Back open after the holidays? Make sure people know.\n\nThree places, ten minutes: put your normal hours back on Google, update your bio to say you're open with your booking link, and post a real photo of the shop today.\n\nIf Google still says closed, people go somewhere that says open.\n\nWant us to check your Google listing and site? Get a free website audit. Link in bio.\n\n#AERELO #SmallBusinessTips #JamaicaBusiness #SupportLocalJA",
+    "media_urls": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays/exports/slide-01.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays/exports/slide-02.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays/exports/slide-03.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays/exports/slide-04.png",
+    "schedule_minutes": 10704
+  },
+  "notion_row": {
+    "Post": "Fri 9am | Local | Back open? Tell people in 3 places",
+    "Publish Date": "2027-01-01T09:00:00-05:00",
+    "Status": "Scheduled",
+    "Format": "Carousel",
+    "Platform": [
+      "Instagram"
+    ],
+    "Instagram Caption": "Back open after the holidays? Make sure people know.\n\nThree places, ten minutes: put your normal hours back on Google, update your bio to say you're open with your booking link, and post a real photo of the shop today.\n\nIf Google still says closed, people go somewhere that says open.\n\nWant us to check your Google listing and site? Get a free website audit. Link in bio.",
+    "Hashtags": "#AERELO #SmallBusinessTips #JamaicaBusiness #SupportLocalJA",
+    "Asset Link": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays/exports/slide-01.png",
+    "Editable File": "https://github.com/AERELO/aerelo-social-assets/tree/9bdc59932285be540ac1435c6ed08dd857d2b6e0/content/reopening-after-the-holidays",
+    "Notes": "Pillar: local. Sources: none. Zernio post ID: (fill in after posts_create)."
+  },
+  "checklist": [
+    "Push the exports to '9bdc59932285be540ac1435c6ed08dd857d2b6e0' first, and open one media URL to confirm it loads (raw URLs 404 until pushed).",
+    "schedule_minutes counts from computed_at_utc: re-run publish-plan right before calling posts_create.",
+    "After posts_create: put the Zernio post ID in Notes, Status Scheduled; after it goes live: Status Posted + Instagram URL."
+  ],
+  "zernio_post_id": "6b2de4b9a86494863004cf89",
+  "zernio_status": "scheduled"
+}
