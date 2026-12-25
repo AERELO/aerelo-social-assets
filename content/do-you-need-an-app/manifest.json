@@ -1,0 +1,80 @@
+{
+  "slug": "do-you-need-an-app",
+  "title": "Do you need an app? Probably not.",
+  "series": "Bookings, for real",
+  "topic": "Show/teach: a booking link in your bio does what most small shops want an app for; real AERELO Bookings demo screen",
+  "pillar": "show",
+  "post_format": "carousel",
+  "status": "draft",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "lagoon"
+  },
+  "assets": [
+    {
+      "id": "barber",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-2-barber.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Bookings, for real",
+      "headline": "“Should I get\nan app?”\n*Probably not.*",
+      "headline_size": 100,
+      "artwork": {
+        "asset": "barber",
+        "focus": "50% 0%"
+      },
+      "device_width": 470,
+      "badge": "Demo shop · sample data"
+    },
+    {
+      "layout": "versus",
+      "title": "What you\nactually need",
+      "left": {
+        "label": "An app",
+        "text": "Customers have to find it, download it and make an account before they book."
+      },
+      "right": {
+        "label": "A booking link",
+        "text": "One tap from your bio. They pick a service, a barber and a time."
+      },
+      "prompt": "Which would you rather tap?"
+    },
+    {
+      "layout": "phone",
+      "title": "No download.\nNo account.",
+      "lead": "This is a booking page on a phone browser. It works from your Instagram bio, a WhatsApp message or a QR code at the counter.",
+      "artwork": {
+        "asset": "barber"
+      },
+      "badge": "Demo shop · sample data"
+    },
+    {
+      "layout": "checklist",
+      "title": "Put the link\nwhere people are:",
+      "items": [
+        "Your Instagram bio",
+        "Your WhatsApp Business profile",
+        "Your Google listing",
+        "A QR code at the counter"
+      ],
+      "theme": "ink"
+    },
+    {
+      "layout": "close",
+      "headline": "Skip the app.\nGet *the link.*",
+      "sub": "Want this set up for your shop? Book a free call. Link in bio.",
+      "cta": "Book a free call"
+    }
+  ],
+  "caption": "“Should I get an app for my shop?” For most barbers, salons and spas, no.\n\nAn app has to be found, downloaded and signed into before anyone books. A booking link is one tap from your bio: pick a service, pick a barber, pick a time. Put it in your bio, your WhatsApp profile, your Google listing and on a QR code at the counter.\n\nThat's AERELO Bookings. The screen is a demo shop with sample data.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #SmallBusinessTips #JamaicaBusiness",
+  "sources": [
+    "Screen: AERELO Bookings, Fade Factory demo shop, captured Dec 21 2026 (brand/captures/bookings)"
+  ],
+  "planned_slot": "Wed 2026-12-30 18:00 (Jamaica)"
+}

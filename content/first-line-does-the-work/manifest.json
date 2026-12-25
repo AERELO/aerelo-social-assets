@@ -1,0 +1,107 @@
+{
+  "slug": "first-line-does-the-work",
+  "title": "Your first line is doing the most work",
+  "series": "Websites, plainly",
+  "topic": "Teach: swap 'Welcome to our website' for a first line that says who it's for and what they get; examples from AERELO concept sites",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "draft",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "sand"
+  },
+  "assets": [
+    {
+      "id": "pim",
+      "existing": "../../brand/captures/concepts/pimento-coal-v2/m-hero.jpg"
+    },
+    {
+      "id": "harb",
+      "existing": "../../brand/captures/concepts/harbourview/m-hero.jpg"
+    },
+    {
+      "id": "ashby",
+      "existing": "../../brand/captures/concepts/ashby-vale/m-hero.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "First lines",
+      "headline": "“Welcome to\nour website”\nis *wasting\nyour first line.*",
+      "headline_size": 120,
+      "footer": "Swipe →"
+    },
+    {
+      "layout": "split",
+      "title": "A grill.",
+      "left": {
+        "label": "The usual",
+        "text": "“Welcome to our restaurant. We serve delicious food in a friendly atmosphere.”",
+        "size": 40
+      },
+      "right": {
+        "label": "Concept build",
+        "asset": "pim",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build · Pimento & Coal"
+    },
+    {
+      "layout": "split",
+      "title": "A dentist.",
+      "left": {
+        "label": "The usual",
+        "text": "“Welcome to our practice. Your smile is our priority.”",
+        "size": 40
+      },
+      "right": {
+        "label": "Concept build",
+        "asset": "harb",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build · Harbourview Dental"
+    },
+    {
+      "layout": "split",
+      "title": "A law firm.",
+      "left": {
+        "label": "The usual",
+        "text": "“Welcome to our firm. We are committed to excellence.”",
+        "size": 40
+      },
+      "right": {
+        "label": "Concept build",
+        "asset": "ashby",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build · Ashby & Vale"
+    },
+    {
+      "layout": "checklist",
+      "title": "A first line\nthat works says:",
+      "items": [
+        "Who it's for",
+        "What they get",
+        "Why you, in a few words",
+        "How to book, right under it"
+      ],
+      "theme": "ink"
+    },
+    {
+      "layout": "close",
+      "headline": "Read your own\nfirst line *out loud.*",
+      "sub": "Not sure about yours? Get a free website audit. Link in bio.",
+      "cta": "Get a free website audit"
+    }
+  ],
+  "caption": "Nobody reads past “Welcome to our website.”\n\nYour first line is the one most people see before they decide to stay or scroll. Use it to say who you're for and what they get, then put the booking button right under it.\n\nThe examples are our own concept sites. Concept projects, designed by AERELO. Not client work.\n\nNot sure about yours? Get a free website audit. Link in bio.",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [
+    "Screens: AERELO website concept builds (Pimento & Coal, Harbourview Dental, Ashby & Vale), hustleacademy-site commit a67e93e, captured Dec 25 2026"
+  ],
+  "planned_slot": "Mon 2026-12-28 12:00 (Jamaica)"
+}

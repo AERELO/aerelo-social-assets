@@ -1,0 +1,138 @@
+{
+  "slug": "concept-rebuilds",
+  "title": "Four concept sites, rebuilt",
+  "series": "Concept builds",
+  "topic": "Prove: the rebuilt Crown & Cove salon, Harbourview Dental and Ashby & Vale law firm concepts, plus the new Fade Factory barbershop",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "draft",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "ink"
+  },
+  "assets": [
+    {
+      "id": "fade_m",
+      "existing": "../../brand/captures/concepts/fade-factory/m-hero.jpg"
+    },
+    {
+      "id": "fade_cuts",
+      "existing": "../../brand/captures/concepts/fade-factory/d-cuts.jpg"
+    },
+    {
+      "id": "crown_d",
+      "existing": "../../brand/captures/concepts/crown-cove-v2/d-hero.jpg"
+    },
+    {
+      "id": "crown_m",
+      "existing": "../../brand/captures/concepts/crown-cove-v2/m-hero.jpg"
+    },
+    {
+      "id": "harb_x",
+      "existing": "../../brand/captures/concepts/harbourview/d-xray.jpg"
+    },
+    {
+      "id": "harb_m",
+      "existing": "../../brand/captures/concepts/harbourview/m-hero.jpg"
+    },
+    {
+      "id": "ashby_d",
+      "existing": "../../brand/captures/concepts/ashby-vale/d-hero.jpg"
+    },
+    {
+      "id": "ashby_m",
+      "existing": "../../brand/captures/concepts/ashby-vale/m-hero.jpg"
+    },
+    {
+      "id": "crown_photo",
+      "existing": "../../brand/captures/concepts/crown-cove-v2/d-hero-photo.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "crown_photo",
+        "focus": "50% 40%"
+      },
+      "headline": "We rebuilt\n*four sites.*",
+      "badge": "Concept builds · not clients"
+    },
+    {
+      "layout": "browser",
+      "title": "A salon that books\non the *first screen.*",
+      "artwork": {
+        "asset": "crown_d",
+        "focus": "50% 0%"
+      },
+      "url": "crownandcove.concept",
+      "badge": "Concept build · Crown & Cove",
+      "device_height": 610
+    },
+    {
+      "layout": "browser",
+      "title": "A barbershop where you\n*point at a picture.*",
+      "artwork": {
+        "asset": "fade_cuts",
+        "focus": "50% 0%"
+      },
+      "url": "fadefactory.concept",
+      "badge": "Concept build · Fade Factory",
+      "device_height": 610
+    },
+    {
+      "layout": "browser",
+      "title": "A dentist that shows you\n*what they see.*",
+      "artwork": {
+        "asset": "harb_x",
+        "focus": "50% 0%"
+      },
+      "url": "harbourview.concept",
+      "badge": "Concept build · Harbourview Dental",
+      "device_height": 610
+    },
+    {
+      "layout": "browser",
+      "title": "A law firm that leads\nwith *its people.*",
+      "artwork": {
+        "asset": "ashby_d",
+        "focus": "50% 0%"
+      },
+      "url": "ashbyandvale.concept",
+      "badge": "Concept build · Ashby & Vale",
+      "device_height": 610
+    },
+    {
+      "layout": "flow",
+      "title": "All four,\n*on a phone.*",
+      "screens": [
+        "crown_m",
+        "fade_m",
+        "harb_m",
+        "ashby_m"
+      ],
+      "steps": [
+        "Salon",
+        "Barber",
+        "Dentist",
+        "Law firm"
+      ],
+      "badge": "Concept builds"
+    },
+    {
+      "layout": "close",
+      "headline": "Your business has its own feel.\nYour site should *too.*",
+      "sub": "Concept projects, designed by AERELO. Book a free call, link in bio.",
+      "cta": "Book a free call"
+    }
+  ],
+  "caption": "We went back to four of our concept sites and rebuilt them.\n\nA Kingston salon where you pick a service and a stylist before you scroll. A barbershop where you point at a picture of the cut you want. A dentist that lets you explore an X-ray. A law firm that opens with the four people who'll handle your file.\n\nConcept projects, designed by AERELO. Not client work.\n\nWant a site that feels like your business? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #WebDesign #JamaicaBusiness #KingstonJamaica #SmallBusinessTips",
+  "sources": [
+    "Screens: AERELO website concept builds (Crown & Cove, Fade Factory, Harbourview Dental, Ashby & Vale), hustleacademy-site commit a67e93e, captured Dec 25 2026"
+  ],
+  "planned_slot": "Sat 2027-01-02 10:00 (Jamaica)"
+}

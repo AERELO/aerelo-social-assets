@@ -1,0 +1,49 @@
+{
+  "slug": "reopening-after-the-holidays",
+  "title": "Back open? Tell people in 3 places",
+  "series": "Small business, plainly",
+  "topic": "Local/teach: after the holidays, update Google hours, your bio and post a real photo so people know you're open",
+  "pillar": "local",
+  "post_format": "carousel",
+  "status": "draft",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "hibiscus"
+  },
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "January",
+      "headline": "Back open?\n*Say so.*",
+      "headline_size": 170,
+      "footer": "3 places, 10 minutes →"
+    },
+    {
+      "layout": "checklist",
+      "title": "Before the first\ncustomer walks in:",
+      "items": [
+        "Google: put your normal hours back",
+        "Bio: “Open again. Book with the link below.”",
+        "A real photo of the shop, open, today"
+      ],
+      "theme": "ink"
+    },
+    {
+      "layout": "content",
+      "title": "Why it\n*matters.*",
+      "lead": "If Google still says closed, people go somewhere that says open. Ten minutes fixes it."
+    },
+    {
+      "layout": "close",
+      "headline": "New year,\n*same front door.*",
+      "sub": "Want us to check your Google listing and site? Get a free website audit. Link in bio.",
+      "cta": "Get a free website audit"
+    }
+  ],
+  "caption": "Back open after the holidays? Make sure people know.\n\nThree places, ten minutes: put your normal hours back on Google, update your bio to say you're open with your booking link, and post a real photo of the shop today.\n\nIf Google still says closed, people go somewhere that says open.\n\nWant us to check your Google listing and site? Get a free website audit. Link in bio.",
+  "hashtags": "#AERELO #SmallBusinessTips #JamaicaBusiness #SupportLocalJA",
+  "sources": [],
+  "planned_slot": "Thu 2027-01-01 09:00 (Jamaica)"
+}
