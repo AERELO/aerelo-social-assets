@@ -1,0 +1,14 @@
+{
+  "slug": "honest-look-audit", "title": "Start the year with an honest look at your site", "series": "Small business, plainly",
+  "topic": "Offer: free website audit, soft and plain", "pillar": "offer", "post_format": "carousel", "status": "draft", "style": "studio", "format": "portrait",
+  "brand": { "name": "AERELO", "theme": "sand" },
+  "slides": [
+    { "layout": "poster", "kicker": "New year", "headline": "When did you last\n*look at your site*\nlike a customer?", "headline_size": 120, "footer": "Swipe →" },
+    { "layout": "checklist", "title": "Signs it's\ntime to look:", "items": ["People DM to ask things the site should answer", "Your hours or services have changed", "You avoid sending people the link", "It looks wrong on your phone"], "theme": "ink" },
+    { "layout": "close", "headline": "Get a free\n*website audit.*", "sub": "Send us your link. Link in bio.", "cta": "Get a free website audit" }
+  ],
+  "caption": "When did you last look at your own website like a customer would?\n\nIf people DM to ask things the site should answer, if your hours or services changed, if you avoid sending people the link, or if it looks wrong on your phone, it's time.\n\nGet a free website audit. Link in bio.",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Thu 2027-01-07 09:00 (Jamaica)"
+}

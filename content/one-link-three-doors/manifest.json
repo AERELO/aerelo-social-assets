@@ -1,0 +1,23 @@
+{
+  "slug": "one-link-three-doors", "title": "One booking link, three ways in", "series": "Bookings, for real",
+  "topic": "Show: AERELO Bookings gives one booking page that works from your bio, a QR code at the counter and your website",
+  "pillar": "show", "post_format": "carousel", "status": "draft", "style": "studio", "concept": true, "format": "portrait",
+  "brand": { "name": "AERELO", "theme": "black" },
+  "assets": [
+    { "id": "barber", "existing": "../../brand/captures/bookings/phone-fade-factory-2-barber.jpg" },
+    { "id": "embed", "existing": "../../brand/captures/bookings/desktop-fade-factory-embed-blurred.jpg" },
+    { "id": "site", "existing": "../../brand/captures/concepts/crown-cove-v2/d-hero.jpg" }
+  ],
+  "slides": [
+    { "layout": "screen-cover", "label": "Bookings, for real", "headline": "One booking link.\n*Three ways in.*", "headline_size": 100, "artwork": { "asset": "barber", "focus": "50% 0%" }, "device_width": 470, "badge": "Demo shop · sample data" },
+    { "layout": "phone", "title": "1. Your bio.", "lead": "The link opens your booking page in the phone's browser. No app, no account.", "artwork": { "asset": "barber" }, "badge": "Demo shop · sample data" },
+    { "layout": "annotate", "title": "2. The counter\nand 3. your website.", "device": "browser", "artwork": { "asset": "embed", "focus": "0% 0%" }, "device_height": 560, "badge": "Demo shop · settings",
+      "pins": [ { "x": 12, "y": 32, "text": "A QR code to print for the counter or window" }, { "x": 55, "y": 88, "text": "A line you paste into your website" } ] },
+    { "layout": "browser", "title": "On a website, booking\nstarts on the *first screen.*", "artwork": { "asset": "site", "focus": "50% 0%" }, "device_height": 610, "url": "crownandcove.concept", "badge": "Concept build · Crown & Cove" },
+    { "layout": "close", "headline": "One link.\n*Everywhere you are.*", "sub": "Want this set up for your shop? Book a free call. Link in bio.", "cta": "Book a free call" }
+  ],
+  "caption": "One booking link, three ways in.\n\nWith AERELO Bookings your booking page works from your Instagram bio, from a QR code at the counter, and from your website, where the booking steps can sit right on the first screen.\n\nThe settings and booking screens are a demo shop with sample data. The website is our Crown & Cove concept. Concept project, designed by AERELO. Not client work.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #OnlineBooking #SalonOwner #BarberShop #JamaicaBusiness",
+  "sources": ["Screens: AERELO Bookings Fade Factory demo shop (booking page Dec 21, embed settings Dec 25 2026, link and QR blurred); Crown & Cove concept build, hustleacademy-site a67e93e"],
+  "planned_slot": "Sat 2027-01-09 10:00 (Jamaica)"
+}
