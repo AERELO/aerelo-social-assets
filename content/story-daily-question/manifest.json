@@ -1,0 +1,30 @@
+{
+  "slug": "story-daily-question",
+  "status": "needs-review",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "What do customers ask you every day?",
+  "series": "Small business, plainly",
+  "topic": "Story, reply prompt",
+  "pillar": "local",
+  "post_format": "single",
+  "format": "story",
+  "brand": {
+    "name": "AERELO",
+    "theme": "lagoon"
+  },
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Question for owners",
+      "headline": "What do customers\n*ask you every day?*",
+      "headline_size": 112,
+      "sub": "Where you are? What time you close? If there's space today?",
+      "ask": "Reply *with yours*",
+      "ask_sub": "If you hear it daily, it belongs on the first screen of your website."
+    }
+  ],
+  "caption": "What do customers ask you every day?\n\nGet a free website audit. Link in bio.",
+  "planned_slot": "Tue 2026-12-29 18:30 (Jamaica)"
+}

@@ -92,13 +92,15 @@ def top(s, ctx, t) -> str:
     return (f'<div style="position:relative;display:flex;align-items:center;justify-content:space-between;height:40px">'
             f'<div style="{L.mono(t["lab"], 22)}">{esc(series)}</div>'
             f'<div style="display:flex;align-items:center;gap:14px"><div style="{L.mono(t["lab"], 20)}">'
-            f'{ctx["i"] + 1:02d}/{ctx["n"]:02d}</div><img src="{ctx["logo_url"]}" style="height:40px;display:block"></div></div>')
+            f'{"" if ctx["n"] == 1 else str(ctx["i"] + 1).zfill(2) + "/" + str(ctx["n"]).zfill(2)}</div><img src="{ctx["logo_url"]}" style="height:40px;display:block"></div></div>')
 
 
 def rail(ctx, t) -> str:
     if ctx.get("style") != "studio":
         return L.foot(t, "", ctx["logo_url"])
     n, i = ctx["n"], ctx["i"]
+    if n == 1:
+        return ""
     segs = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{t.get("gold", GOLD) if k <= i else t["rule"]}"></div>' for k in range(n))
     return f'<div style="position:relative;display:flex;gap:8px;margin-top:20px">{segs}</div>'
 
@@ -193,16 +195,19 @@ def flow(s, ctx, t) -> str:
     urls = ctx.get("art_urls", {})
     ids = s["screens"]
     n = len(ids)
+    marks = s.get("marks") or [f"{k + 1:02d}" for k in range(n)]      # e.g. ["A", "B"] for a this-or-that slide
+    mark_size = 44 if s.get("marks") else 20
     w = s.get("phone_width", {2: 300, 3: 268, 4: 200}[n])
     cols = "".join(
         f'<div style="display:flex;flex-direction:column;align-items:center;gap:26px">{phone(urls.get(a), w, ctx)}'
         f'<div style="width:{w + 20}px;text-align:center;font-size:{s.get("step_size", 26 if n > 3 else 30)}px;line-height:1.25">'
-        f'<span style="{L.mono(t["num"], 20)};display:block;margin-bottom:6px">{k + 1:02d}</span>{esc(st)}</div></div>'
+        f'<span style="{L.mono(t["num"], mark_size)};display:block;margin-bottom:6px">{esc(marks[k])}</span>{esc(st)}</div></div>'
         for k, (a, st) in enumerate(zip(ids, s.get("steps", [""] * n))))
     just = "space-between" if n > 2 else "space-evenly"
     return (top(s, ctx, t) + H(s["title"], s.get("title_size", 80), 40, t, ctx) + sub(s.get("lead"), t, 18, 34) + tag(s, t)
             + f'<div style="position:relative;flex:1;display:flex;justify-content:{just};align-items:center;margin-top:20px">{cols}</div>'
-            + rail(ctx, t))
+            + (H(s["ask"], 84, 20, t, ctx) + sub(s.get("ask_sub"), t, 14, 38)
+               + ('<div style="height:48px"></div>' if ctx["n"] == 1 else "") if s.get("ask") else "") + rail(ctx, t))
 
 
 def browser_layout(s, ctx, t) -> str:
@@ -298,7 +303,8 @@ def poster(s, ctx, t) -> str:
     kicker = (f'<div style="position:relative;{L.mono(t["lab"], 24)}">{esc(s["kicker"])}</div>') if s.get("kicker") else ""
     return (top(dict(s, label=s.get("label", "")), ctx, t) + '<div style="flex:1"></div>' + kicker
             + H(s["headline"], s.get("headline_size", 176), 24 if kicker else 0, t, ctx)
-            + sub(s.get("sub"), t, 40, 40) + '<div style="flex:1.2"></div>'
+            + sub(s.get("sub"), t, 40, 40) + (H(s["ask"], 92, 70, t, ctx) + sub(s.get("ask_sub"), t, 20, 40) if s.get("ask") else "")
+            + '<div style="flex:1.2"></div>'
             + (f'<div style="position:relative;{L.mono(t["fg"], 22)}">{esc(s["footer"])}</div>' if s.get("footer") else "")
             + rail(ctx, t))
 

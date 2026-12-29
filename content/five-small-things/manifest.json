@@ -1,0 +1,147 @@
+{
+  "slug": "five-small-things",
+  "status": "needs-review",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "Five small things that make a website look unfinished",
+  "series": "Websites, plainly",
+  "topic": "Detail fixes any owner can spot; list format plus AUDIT keyword",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "blush"
+  },
+  "planned_slot": "Sun 2027-01-03 18:00 (Jamaica)",
+  "assets": [
+    {
+      "id": "year-a",
+      "existing": "../../content/five-small-things/assets/year-a.png"
+    },
+    {
+      "id": "year-b",
+      "existing": "../../content/five-small-things/assets/year-b.png"
+    },
+    {
+      "id": "hours-a",
+      "existing": "../../content/five-small-things/assets/hours-a.png"
+    },
+    {
+      "id": "hours-b",
+      "existing": "../../content/five-small-things/assets/hours-b.png"
+    },
+    {
+      "id": "buttons-a",
+      "existing": "../../content/five-small-things/assets/buttons-a.png"
+    },
+    {
+      "id": "buttons-b",
+      "existing": "../../content/five-small-things/assets/buttons-b.png"
+    },
+    {
+      "id": "soon-a",
+      "existing": "../../content/five-small-things/assets/soon-a.png"
+    },
+    {
+      "id": "soon-b",
+      "existing": "../../content/five-small-things/assets/soon-b.png"
+    },
+    {
+      "id": "icons-a",
+      "existing": "../../content/five-small-things/assets/icons-a.png"
+    },
+    {
+      "id": "icons-b",
+      "existing": "../../content/five-small-things/assets/icons-b.png"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Five small things",
+      "headline": "Your website\nisn't ugly.\nIt looks\n*unfinished.*",
+      "headline_size": 148,
+      "footer": "Swipe →"
+    },
+    {
+      "layout": "split",
+      "title": "The year at\nthe *bottom.*",
+      "left": {
+        "label": "Unfinished",
+        "asset": "year-a"
+      },
+      "right": {
+        "label": "Looked after",
+        "asset": "year-b"
+      }
+    },
+    {
+      "layout": "split",
+      "title": "Hours from\n*last Christmas.*",
+      "left": {
+        "label": "Unfinished",
+        "asset": "hours-a"
+      },
+      "right": {
+        "label": "Looked after",
+        "asset": "hours-b"
+      }
+    },
+    {
+      "layout": "split",
+      "title": "Buttons that\nsay *nothing.*",
+      "left": {
+        "label": "Unfinished",
+        "asset": "buttons-a"
+      },
+      "right": {
+        "label": "Looked after",
+        "asset": "buttons-b"
+      }
+    },
+    {
+      "layout": "split",
+      "title": "Pages that are\n*“coming soon.”*",
+      "left": {
+        "label": "Unfinished",
+        "asset": "soon-a"
+      },
+      "right": {
+        "label": "Looked after",
+        "asset": "soon-b"
+      }
+    },
+    {
+      "layout": "split",
+      "title": "Icons that go\n*nowhere.*",
+      "left": {
+        "label": "Unfinished",
+        "asset": "icons-a"
+      },
+      "right": {
+        "label": "Looked after",
+        "asset": "icons-b"
+      }
+    },
+    {
+      "layout": "checklist",
+      "title": "Check yours\ntonight:",
+      "items": [
+        "The year in the footer",
+        "What your buttons say",
+        "Any “coming soon” page",
+        "Your opening hours",
+        "Where each icon goes"
+      ]
+    },
+    {
+      "layout": "close",
+      "headline": "Want a second\npair of *eyes?*",
+      "sub": "Comment AUDIT and we'll DM you the link to a free website audit.",
+      "cta": "Comment AUDIT"
+    }
+  ],
+  "caption": "Your website probably isn't ugly. It just looks like nobody finished it.\n\nAn old year at the bottom. Buttons that say “click here.” A gallery that's been coming soon since you launched. Each one is small, but together they make people wonder if you're still open.\n\nThe list is on slide 7. Most of it takes one evening. (The examples are made up. The mistakes aren't.)\n\nWhich one is on your site right now? Comment AUDIT and we'll DM you the link to a free website audit."
+}

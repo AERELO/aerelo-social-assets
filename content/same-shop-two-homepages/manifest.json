@@ -1,0 +1,119 @@
+{
+  "slug": "same-shop-two-homepages",
+  "status": "needs-review",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "Same shop, two homepages",
+  "series": "Websites, plainly",
+  "topic": "Bad vs good of the same made-up shop; A/B question",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "format": "portrait",
+  "concept": true,
+  "brand": {
+    "name": "AERELO",
+    "theme": "sand"
+  },
+  "planned_slot": "Mon 2027-01-11 12:00 (Jamaica)",
+  "assets": [
+    {
+      "id": "before",
+      "existing": "../../content/same-shop-two-homepages/assets/before.jpg"
+    },
+    {
+      "id": "after",
+      "existing": "../../brand/captures/concepts/solace-sea/m-hero.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "flow",
+      "title": "Same shop.\n*Who gets your money?*",
+      "title_size": 88,
+      "badge": "Concept · made-up shop",
+      "screens": [
+        "before",
+        "after"
+      ],
+      "marks": [
+        "A",
+        "B"
+      ],
+      "steps": [
+        "",
+        ""
+      ],
+      "phone_width": 335
+    },
+    {
+      "layout": "annotate",
+      "title": "A makes you\n*do the work.*",
+      "artwork": {
+        "asset": "before"
+      },
+      "badge": "Concept · example we made",
+      "device_width": 385,
+      "pins": [
+        {
+          "x": 90,
+          "y": 14,
+          "text": "“Welcome to our website” doesn't say what they sell."
+        },
+        {
+          "x": 50,
+          "y": 50.5,
+          "text": "Four buttons, four colours, no idea which one to tap."
+        },
+        {
+          "x": 90,
+          "y": 61,
+          "text": "Everything is shouting, so nothing gets heard."
+        }
+      ]
+    },
+    {
+      "layout": "annotate",
+      "title": "B *answers first.*",
+      "artwork": {
+        "asset": "after"
+      },
+      "badge": "Concept build · Solace & Sea",
+      "device_width": 385,
+      "pins": [
+        {
+          "x": 88,
+          "y": 30,
+          "text": "The first line tells you it's skincare, and what kind."
+        },
+        {
+          "x": 88,
+          "y": 44,
+          "text": "One short line on what's in it and how it's made."
+        },
+        {
+          "x": 84,
+          "y": 66,
+          "text": "One main button. You know where to tap."
+        }
+      ]
+    },
+    {
+      "layout": "checklist",
+      "title": "Steal this\nfor yours:",
+      "items": [
+        "Say what you sell in line one",
+        "One main button",
+        "Two or three colours",
+        "Room to breathe"
+      ]
+    },
+    {
+      "layout": "close",
+      "headline": "Is yours\nan A or *a B?*",
+      "sub": "Comment AUDIT and we'll DM you the link to a free website audit.",
+      "cta": "Comment AUDIT"
+    }
+  ],
+  "caption": "Same shop. Same products. Two very different first impressions.\n\nA says “welcome” and leaves you to figure out the rest. B tells you what it sells, what's in it and where to tap, before you scroll.\n\nThe shop is made up and we made both versions. Concept project, designed by AERELO. Not client work.\n\nIs your homepage an A or a B? Comment AUDIT and we'll DM you the link to a free website audit."
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "story-bio-link",
+  "status": "needs-review",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "Tap the link in your own bio",
+  "series": "Small business, plainly",
+  "topic": "Story, reply prompt",
+  "pillar": "local",
+  "post_format": "single",
+  "format": "story",
+  "brand": {
+    "name": "AERELO",
+    "theme": "blush"
+  },
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Ten-second test",
+      "headline": "Tap the link\n*in your own bio.*",
+      "headline_size": 130,
+      "sub": "Where does it take people?\n1. My website\n2. WhatsApp or a list of links\n3. There's no link",
+      "ask": "Reply *1, 2 or 3*",
+      "ask_sub": "No wrong answers. Okay, one wrong answer."
+    }
+  ],
+  "caption": "Tap the link in your own bio\n\nGet a free website audit. Link in bio.",
+  "planned_slot": "Wed 2026-12-30 18:30 (Jamaica)"
+}
