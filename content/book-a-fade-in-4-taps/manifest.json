@@ -1,0 +1,146 @@
+{
+  "slug": "book-a-fade-in-4-taps",
+  "title": "Book a skin fade in 4 taps",
+  "topic": "Show: a customer books at the Fade Factory demo barbershop on AERELO Bookings, step by step, on a phone",
+  "series": "Bookings, for real",
+  "pillar": "show",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "services",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-1-services.jpg"
+    },
+    {
+      "id": "barber",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-2-barber.jpg"
+    },
+    {
+      "id": "times",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-3-times.jpg"
+    },
+    {
+      "id": "confirm",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-4-confirm.jpg"
+    },
+    {
+      "id": "booked",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-5-booked.jpg"
+    },
+    {
+      "id": "booked_dark",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-5-booked-dark.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Bookings, for real",
+      "headline": "Book a skin fade\nin *4 taps.*",
+      "headline_size": 112,
+      "sub": "No DMs. No waiting for a reply.",
+      "artwork": {
+        "asset": "services",
+        "focus": "50% 0%"
+      },
+      "device_width": 520,
+      "badge": "Demo shop · real AERELO Bookings"
+    },
+    {
+      "layout": "flow",
+      "title": "Service. Barber.\nTime. *Done.*",
+      "title_size": 84,
+      "screens": [
+        "services",
+        "barber",
+        "times",
+        "booked"
+      ],
+      "steps": [
+        "Pick the cut",
+        "Pick the barber, or any",
+        "Only open times show",
+        "Booked, email on the way"
+      ]
+    },
+    {
+      "layout": "annotate",
+      "title": "The part your\nDMs can't do.",
+      "artwork": {
+        "asset": "times",
+        "focus": "50% 0%"
+      },
+      "device_width": 400,
+      "pins": [
+        {
+          "x": 92,
+          "y": 60,
+          "text": "Only times that are actually free"
+        },
+        {
+          "x": 92,
+          "y": 33,
+          "text": "Always in Jamaica time"
+        },
+        {
+          "x": 40,
+          "y": 96,
+          "text": "Price and length before they commit"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "title": "Same customer.\nTwo ways.",
+      "left": {
+        "label": "By DM",
+        "text": "“How much for a fade?”\n“You open Saturday?”\n“What time you have?”\n“Ok 11?”\n“Who cutting?”\n\n5 messages. You reply after closing.",
+        "size": 40
+      },
+      "right": {
+        "label": "Booking page",
+        "asset": "booked_dark",
+        "focus": "50% 0%"
+      }
+    },
+    {
+      "layout": "annotate",
+      "title": "Everything checked\nbefore they *tap.*",
+      "artwork": {
+        "asset": "confirm",
+        "focus": "50% 0%"
+      },
+      "device_width": 400,
+      "pins": [
+        {
+          "x": 92,
+          "y": 40,
+          "text": "Service, time and total, in one view"
+        },
+        {
+          "x": 8,
+          "y": 87,
+          "text": "WhatsApp reminder on the day, if they tick it"
+        }
+      ]
+    },
+    {
+      "layout": "close",
+      "headline": "Want to try it\nlike a customer?",
+      "sub": "Book a free call and we'll set it up for your shop.",
+      "cta": "Book a free call"
+    }
+  ],
+  "caption": "Your customers want to book at 11 pm. You want to sleep.\n\nThis is AERELO Bookings on a real demo barbershop: pick a cut, pick a barber, pick a time that's actually free, done. The shop gets it in their calendar, the customer gets a confirmation email and a reminder before the appointment.\n\nOnline booking for barbers, salons and spas in Jamaica.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness #KingstonJamaica",
+  "sources": [
+    "Screens: AERELO Bookings, Fade Factory demo shop, captured Dec 21 2026 from the aerelo-bookings repo running locally with scripts/seed-live-demos.mjs"
+  ],
+  "planned_slot": "Mon 2026-12-21 18:00 (Jamaica)"
+}

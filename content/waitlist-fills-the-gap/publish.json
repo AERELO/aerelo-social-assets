@@ -1,0 +1,34 @@
+{
+  "slug": "waitlist-fills-the-gap",
+  "publish_at_jamaica": "2026-12-26T18:00:00-05:00",
+  "publish_at_utc": "2026-12-26T23:00:00+00:00",
+  "computed_at_utc": "2026-12-21T13:23:24.524313+00:00",
+  "zernio_posts_create": {
+    "platform": "instagram",
+    "account_id": "6b1855d8fc7fee4a6e9eee9b",
+    "content": "A cancellation shouldn't mean an empty chair.\n\nWith AERELO Bookings, people who couldn't find a time can join a waitlist. When someone cancels or moves, the three who waited longest get an email, and whoever books first gets the slot. You don't text anyone.\n\nThe waitlist is part of Bookings Studio.\n\nWant this set up for your shop? Book a free call. Link in bio.\n\n#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+    "media_urls": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-01.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-02.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-03.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-04.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-05.png",
+    "schedule_minutes": 7776
+  },
+  "notion_row": {
+    "Post": "Sat 6pm | Show | A cancellation shouldn't be a gap",
+    "Publish Date": "2026-12-26T18:00:00-05:00",
+    "Status": "Scheduled",
+    "Format": "Carousel",
+    "Platform": [
+      "Instagram"
+    ],
+    "Instagram Caption": "A cancellation shouldn't mean an empty chair.\n\nWith AERELO Bookings, people who couldn't find a time can join a waitlist. When someone cancels or moves, the three who waited longest get an email, and whoever books first gets the slot. You don't text anyone.\n\nThe waitlist is part of Bookings Studio.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+    "Hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+    "Asset Link": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap/exports/slide-01.png",
+    "Editable File": "https://github.com/AERELO/aerelo-social-assets/tree/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/waitlist-fills-the-gap",
+    "Notes": "Pillar: show. Sources: none. Zernio post ID: 6b2928d5acac47319ccf026c."
+  },
+  "checklist": [
+    "Push the exports to '3e2c2de18898c671d4ba999517b8cdc76ad6d5f6' first, and open one media URL to confirm it loads (raw URLs 404 until pushed).",
+    "schedule_minutes counts from computed_at_utc: re-run publish-plan right before calling posts_create.",
+    "After posts_create: put the Zernio post ID in Notes, Status Scheduled; after it goes live: Status Posted + Instagram URL."
+  ],
+  "zernio_post_id": "6b2928d5acac47319ccf026c",
+  "zernio_status": "scheduled"
+}

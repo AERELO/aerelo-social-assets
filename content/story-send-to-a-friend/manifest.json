@@ -1,0 +1,30 @@
+{
+  "slug": "story-send-to-a-friend",
+  "status": "approved",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "Send your website to a friend",
+  "series": "Small business, plainly",
+  "topic": "Story, reply prompt",
+  "pillar": "local",
+  "post_format": "single",
+  "format": "story",
+  "brand": {
+    "name": "AERELO",
+    "theme": "seaglass"
+  },
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Sunday homework",
+      "headline": "Send your website\n*to a friend.*",
+      "headline_size": 116,
+      "sub": "Ask them one thing: “What do we sell?”",
+      "ask": "Did they *get it?*",
+      "ask_sub": "Reply yes or no. If it was a no, start with your first line."
+    }
+  ],
+  "caption": "Send your website to a friend\n\nGet a free website audit. Link in bio.",
+  "planned_slot": "Sun 2027-01-03 17:00 (Jamaica)"
+}

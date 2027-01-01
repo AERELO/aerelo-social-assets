@@ -1,0 +1,34 @@
+{
+  "slug": "missed-calls-mid-cut",
+  "publish_at_jamaica": "2026-12-25T13:00:00-05:00",
+  "publish_at_utc": "2026-12-25T18:00:00+00:00",
+  "computed_at_utc": "2026-12-21T13:23:23.544724+00:00",
+  "zernio_posts_create": {
+    "platform": "instagram",
+    "account_id": "6b1855d8fc7fee4a6e9eee9b",
+    "content": "\"Sorry, I was with a client.\" By the time you call back, they've booked somewhere else.\n\nYou can't answer the phone mid-cut. A booking link can: people see the times you actually have and book themselves, while you work.\n\nThat's AERELO Bookings.\n\nWant this set up for your shop? Book a free call. Link in bio.\n\n#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+    "media_urls": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-01.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-02.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-03.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-04.png,https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-05.png",
+    "schedule_minutes": 6036
+  },
+  "notion_row": {
+    "Post": "Fri 1pm | Teach | Sorry, I was with a client",
+    "Publish Date": "2026-12-25T13:00:00-05:00",
+    "Status": "Scheduled",
+    "Format": "Carousel",
+    "Platform": [
+      "Instagram"
+    ],
+    "Instagram Caption": "\"Sorry, I was with a client.\" By the time you call back, they've booked somewhere else.\n\nYou can't answer the phone mid-cut. A booking link can: people see the times you actually have and book themselves, while you work.\n\nThat's AERELO Bookings.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+    "Hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+    "Asset Link": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut/exports/slide-01.png",
+    "Editable File": "https://github.com/AERELO/aerelo-social-assets/tree/3e2c2de18898c671d4ba999517b8cdc76ad6d5f6/content/missed-calls-mid-cut",
+    "Notes": "Pillar: teach. Sources: none. Zernio post ID: 6b2928d1f07d3229b8bca285."
+  },
+  "checklist": [
+    "Push the exports to '3e2c2de18898c671d4ba999517b8cdc76ad6d5f6' first, and open one media URL to confirm it loads (raw URLs 404 until pushed).",
+    "schedule_minutes counts from computed_at_utc: re-run publish-plan right before calling posts_create.",
+    "After posts_create: put the Zernio post ID in Notes, Status Scheduled; after it goes live: Status Posted + Instagram URL."
+  ],
+  "zernio_post_id": "6b2928d1f07d3229b8bca285",
+  "zernio_status": "scheduled"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "happy-new-year-2027",
+  "publish_at_jamaica": "2027-01-01T12:00:00-05:00",
+  "publish_at_utc": "2027-01-01T17:00:00+00:00",
+  "computed_at_utc": "2027-01-01T13:14:47.579861+00:00",
+  "zernio_posts_create": {
+    "platform": "instagram",
+    "account_id": "6b1855d8fc7fee4a6e9eee9b",
+    "content": "Happy New Year from all of us at AERELO.\n\nThank you to every shop owner, stylist, chef and host who trusted us with a website, a booking page or just a question in 2026. You made it a good year.\n\nIf 2027 is the year your business gets a site that works as hard as you do, we'd love to help. Book a free call or get a free website audit. Link in bio.\n\n#AERELO #HappyNewYear #JamaicaBusiness #SupportLocalJA",
+    "media_urls": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/f0264b9/content/happy-new-year-2027/exports/slide-01.png",
+    "schedule_minutes": 225
+  },
+  "notion_row": {
+    "Post": "Fri 12pm | Local | Happy New Year from AERELO",
+    "Publish Date": "2027-01-01T12:00:00-05:00",
+    "Status": "Scheduled",
+    "Format": "Single image",
+    "Platform": [
+      "Instagram"
+    ],
+    "Instagram Caption": "Happy New Year from all of us at AERELO.\n\nThank you to every shop owner, stylist, chef and host who trusted us with a website, a booking page or just a question in 2026. You made it a good year.\n\nIf 2027 is the year your business gets a site that works as hard as you do, we'd love to help. Book a free call or get a free website audit. Link in bio.",
+    "Hashtags": "#AERELO #HappyNewYear #JamaicaBusiness #SupportLocalJA",
+    "Asset Link": "https://raw.githubusercontent.com/AERELO/aerelo-social-assets/f0264b9/content/happy-new-year-2027/exports/slide-01.png",
+    "Editable File": "https://github.com/AERELO/aerelo-social-assets/tree/f0264b9/content/happy-new-year-2027",
+    "Notes": "Pillar: local. Sources: none. Zernio post ID: 6b37a6dcb2402228fd58b0bf."
+  },
+  "checklist": [
+    "Push the exports to 'f0264b9' first, and open one media URL to confirm it loads (raw URLs 404 until pushed).",
+    "schedule_minutes counts from computed_at_utc: re-run publish-plan right before calling posts_create.",
+    "After posts_create: put the Zernio post ID in Notes, Status Scheduled; after it goes live: Status Posted + Instagram URL."
+  ],
+  "zernio_post_id": "6b37a6dcb2402228fd58b0bf",
+  "zernio_status": "scheduled",
+  "content_type": "feed"
+}

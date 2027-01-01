@@ -1,0 +1,25 @@
+{
+  "slug": "back-office-reel",
+  "title": "Your shop's week, on one screen (Reel)",
+  "topic": "Reel: the AERELO Bookings dashboard for the Fade Factory demo shop (sample data): calendar, insights, earnings, clients",
+  "series": "Bookings, for real",
+  "pillar": "show",
+  "post_format": "reel",
+  "status": "rejected",
+  "brand": {
+    "name": "AERELO",
+    "theme": "night"
+  },
+  "grid_ground": "night",
+  "video": "exports/reel.mp4",
+  "cover": "exports/cover.jpg",
+  "reel_spec": "templates/video/screenreel/specs/r2-back-office.json",
+  "caption": "Booking is half of it. The other half is knowing who's in today, what's busy, what came in and who keeps coming back.\n\nThis is the AERELO Bookings dashboard for a demo barbershop, with sample data: every barber's day side by side, insights, earnings per barber and a client list, all on your phone.\n\nOnline booking for barbers, salons and spas in Jamaica, from US$19 a month, 7 days free.\n\nSend this to a shop owner who still runs bookings from WhatsApp.",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #SalonOwner #JamaicaBusiness",
+  "sources": [
+    "Screens: AERELO Bookings, Fade Factory demo shop (seeded sample data), captured Dec 21 2026 from aerelo-bookings running locally; badge on screen says demo"
+  ],
+  "planned_slot": "not used: Aiden, Dec 21: no videos for now, images only",
+  "notes": "Replaces back-office-monday (carousel, moved to the bank). Music is synthesized (templates/video/screenreel/screenmusic.py), no licensed audio.",
+  "slides": []
+}

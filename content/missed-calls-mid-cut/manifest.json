@@ -1,0 +1,71 @@
+{
+  "slug": "missed-calls-mid-cut",
+  "title": "Sorry, I was with a client",
+  "series": "Fix this",
+  "topic": "Show a fix: missed calls while working, solved by a booking link",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "black"
+  },
+  "assets": [
+    {
+      "id": "times",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-3-times.jpg"
+    },
+    {
+      "id": "booked",
+      "existing": "../../brand/captures/bookings/phone-fade-factory-5-booked.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "screen-cover",
+      "label": "Fix this",
+      "headline": "“Sorry, I was\nwith a *client.*”",
+      "headline_size": 100,
+      "artwork": {
+        "asset": "times"
+      },
+      "device_width": 470,
+      "badge": "Demo shop · real AERELO Bookings"
+    },
+    {
+      "layout": "content",
+      "title": "Your hands\nare *busy.*",
+      "lead": "Mid-cut, mid-nails, mid-massage. The phone rings and you can't pick up."
+    },
+    {
+      "layout": "content",
+      "title": "They call the\n*next shop.*",
+      "lead": "Someone who wants a time today won't always wait for a callback."
+    },
+    {
+      "layout": "flow",
+      "title": "Let the link\n*answer.*",
+      "screens": [
+        "times",
+        "booked"
+      ],
+      "steps": [
+        "They pick a time",
+        "Booked, no call"
+      ],
+      "badge": "Demo shop"
+    },
+    {
+      "layout": "close",
+      "headline": "Put a booking link\nin your *bio.*",
+      "sub": "Book a free call. Link in bio.",
+      "cta": "Book a free call"
+    }
+  ],
+  "caption": "\"Sorry, I was with a client.\" By the time you call back, they've booked somewhere else.\n\nYou can't answer the phone mid-cut. A booking link can: people see the times you actually have and book themselves, while you work.\n\nThat's AERELO Bookings.\n\nWant this set up for your shop? Book a free call. Link in bio.",
+  "hashtags": "#AERELO #OnlineBooking #BarberShop #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Fri 2026-12-25 13:00 (Jamaica)"
+}

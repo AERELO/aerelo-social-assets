@@ -10,6 +10,8 @@
   review    FREE: contact sheet of the generated originals so they can be inspected before layout
   render    FREE: build editable HTML source + export PNGs + contact sheet (never calls the API)
   status    show asset state, history and estimated spend
+  week      the default posting slots (Jamaica time) for a week, from tools/social/engine.json
+  publish-plan  after approval: build the exact Zernio posts_create call + Notion row for a rendered post
 
 Spending is governed by tools/social/budget.json (auto_approve + hard caps per post / per day / per asset).
 Set "auto_approve": false there to go back to preview-unless---yes. --override-budget bypasses the caps.
@@ -26,18 +28,68 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagegen as ig  # noqa: E402
 import layouts as lay  # noqa: E402
+import studio as stu  # noqa: E402
 
 REPO = ig.REPO
 CONTENT = REPO / "content"
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
-COPY_FIELDS = ("label", "headline", "sub", "title", "lead", "stat", "caption", "source", "cta", "footer")
+COPY_FIELDS = ("label", "headline", "sub", "title", "lead", "stat", "caption", "source", "cta", "footer", "callout")
 REQUIRED = {"cover": ("headline",), "content": ("title", "lead"), "stat": ("stat", "caption"),
-            "close": ("headline",), "single": ("headline",)}
-SLIDE_KEYS = set(COPY_FIELDS) | {"layout", "theme", "artwork", "headline_size", "title_size", "stat_size", "note", "wire", "hl"}
+            "close": ("headline",), "single": ("headline",), "chat": (), "phone": ("title",), "checklist": ("title",),
+            **stu.REQUIRED}
+SLIDE_KEYS = set(COPY_FIELDS) | {"layout", "theme", "artwork", "headline_size", "title_size", "stat_size", "note", "wire", "hl",
+                                 "messages", "items", "bubble_size", "item_size", "phone_height", "dot_x",
+                                 "device", "device_width", "device_height", "device_top", "bleed", "tilt", "swipe", "badge", "url",
+                                 "pins", "note_size", "left", "right", "screens", "steps", "step_size", "number", "number_size",
+                                 "caption_size", "color", "prompt", "quote", "quote_size", "by", "kicker", "scrim", "scrim_color"}
+COPY_FIELDS_EXTRA = ("swipe", "badge", "url", "number", "prompt", "quote", "by", "kicker")
 ART_KEYS = {"asset", "mode", "focus", "fit", "overlay", "part", "parts", "zoom", "origin"}
 ASSET_KEYS = {"id", "prompt", "prompt_file", "existing", "model", "quality", "size", "complexity", "output", "note"}
 PRICE_RE = re.compile(r"(US\$|J\$|\bJMD\b|\bUSD\b|[$£€]\s?\d|\d\s?(USD|JMD)\b)", re.I)
+AMOUNT_RE = re.compile(r"\$\s?([\d,]+(?:\.\d\d)?)")
+ENGINE_FILE = Path(__file__).resolve().parent / "engine.json"
+PRICING_FILE = Path(__file__).resolve().parents[2] / "brand" / "pricing.json"
+PILLARS = ("teach", "show", "prove", "offer", "local")
+POST_FORMATS = ("carousel", "single", "reel")
+
+
+def load_engine() -> dict:
+    return json.loads(ENGINE_FILE.read_text(encoding="utf-8"))
+
+
+def load_pricing() -> dict:
+    return json.loads(PRICING_FILE.read_text(encoding="utf-8")) if PRICING_FILE.is_file() else {}
+
+
+def price_problem(text: str, pricing: dict, today=None) -> str | None:
+    """None if every price in `text` is a current, checked AERELO price; else why not.
+    Prices are allowed only in USD, only amounts listed in brand/pricing.json, and only while that file was checked
+    against aerelo.dev/pricing within `max_age_days`."""
+    import datetime as _dt
+    if not PRICE_RE.search(text):
+        return None
+    if pricing.get("posts_may_show_prices") is False:
+        return ("no prices in posts or captions (Aiden, Dec 21, 2026); end on a call to action such as "
+                "'Book a free call' or 'Get a free website audit'")
+    if re.search(r"J\$|\bJMD\b|[£€]", text, re.I):
+        return "only USD prices from aerelo.dev may appear"
+    if not pricing.get("checked"):
+        return "prices are not allowed until brand/pricing.json is filled in from aerelo.dev/pricing"
+    today = today or _dt.date.today()
+    age = (today - _dt.date.fromisoformat(pricing["checked"])).days
+    if age > pricing.get("max_age_days", 7):
+        return (f"brand/pricing.json was last checked {pricing['checked']} ({age} days ago); re-check aerelo.dev/pricing, "
+                "update it, then retry")
+    allowed = {a.replace(",", "") for a in pricing.get("allowed_amounts", [])}
+    bad = [a for a in AMOUNT_RE.findall(text) if a.replace(",", "") not in allowed]
+    if bad:
+        return "price(s) not on the live price list (brand/pricing.json): " + ", ".join("$" + b for b in bad)
+    return None
+
+
+def hashtags_of(m: dict) -> list[str]:
+    return re.findall(r"#\w+", m.get("hashtags", "") or "")
 
 
 class UserError(Exception):
@@ -167,6 +219,27 @@ def all_copy(m: dict) -> list[tuple[str, str]]:
         for f in COPY_FIELDS:
             if isinstance(s.get(f), str):
                 out.append((f"slide {n} {f}", s[f]))
+        for f in COPY_FIELDS_EXTRA:
+            if isinstance(s.get(f), str):
+                out.append((f"slide {n} {f}", s[f]))
+        for k, p in enumerate(s.get("pins") or [], 1):
+            if isinstance(p, dict) and isinstance(p.get("text"), str):
+                out.append((f"slide {n} pin {k}", p["text"]))
+        for side in ("left", "right"):
+            d = s.get(side)
+            if isinstance(d, dict):
+                for f in ("label", "text"):
+                    if isinstance(d.get(f), str):
+                        out.append((f"slide {n} {side} {f}", d[f]))
+        for k, st in enumerate(s.get("steps") or [], 1):
+            if isinstance(st, str):
+                out.append((f"slide {n} step {k}", st))
+        for k, msg in enumerate(s.get("messages") or [], 1):
+            if isinstance(msg, dict) and isinstance(msg.get("text"), str):
+                out.append((f"slide {n} message {k}", msg["text"]))
+        for k, it in enumerate(s.get("items") or [], 1):
+            if isinstance(it, str):
+                out.append((f"slide {n} item {k}", it))
     if isinstance(m.get("caption"), str):
         out.append(("caption", m["caption"]))
     if isinstance(m.get("topic"), str):
@@ -199,11 +272,22 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
         E.append("brand.name must be exactly 'AERELO' (no 'Studios')")
     if brand.get("theme", "night") not in lay.THEMES:
         E.append(f"brand.theme must be one of {', '.join(lay.THEMES)}")
+    pricing = load_pricing()
+    engine_v2 = "pillar" in m                    # posts made under the content-engine brief (brand/content-engine.md)
     for where, text in all_copy(m):
         if re.search(r"aerelo\s+studios?", text, re.I):
             E.append(f"{where}: company name is 'AERELO', not 'AERELO Studios'")
-        if PRICE_RE.search(text):
-            E.append(f"{where}: prices are not allowed on social posts")
+        prob = price_problem(text, pricing) if engine_v2 else ("prices are not allowed on social posts" if PRICE_RE.search(text) else None)
+        if prob:
+            E.append(f"{where}: {prob}")
+        for name in pricing.get("coming_soon", []):
+            if re.search(re.escape(name), text, re.I) and not re.search(r"coming soon|on the way", text, re.I):
+                E.append(f"{where}: '{name}' is not live yet; say 'coming soon' or 'on the way' (no dates, prices or feature promises)")
+        for name in pricing.get("never_post", []):
+            if re.search(re.escape(name), text, re.I):
+                W.append(f"{where}: '{name}' is not an AERELO product; the brief says never post about it")
+    if engine_v2:
+        validate_engine(m, E, W)
 
     # assets
     assets = m.get("assets", [])
@@ -249,13 +333,56 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
 
     # slides
     slides = m.get("slides")
-    if not isinstance(slides, list) or not slides:
+    for n, sl in enumerate(slides if isinstance(slides, list) else [], 1):
+        if not isinstance(sl, dict):
+            continue
+        if sl.get("layout") == "chat":
+            msgs = sl.get("messages")
+            if not isinstance(msgs, list) or not msgs or not all(isinstance(x, dict) and isinstance(x.get("text"), str)
+                                                                 and x.get("from", "them") in ("them", "you") for x in msgs):
+                E.append(f"slide {n} (chat): 'messages' must be a list of {{from: them|you, text, time?}}")
+            elif len(msgs) > 6:
+                E.append(f"slide {n} (chat): at most 6 messages fit")
+        if sl.get("layout") == "checklist":
+            items = sl.get("items")
+            if not isinstance(items, list) or not items or not all(isinstance(x, str) and x.strip() for x in items):
+                E.append(f"slide {n} (checklist): 'items' must be a list of short strings")
+            elif len(items) > 7:
+                E.append(f"slide {n} (checklist): at most 7 items")
+        if sl.get("layout") in stu.NEEDS_ART and not sl.get("artwork"):
+            E.append(f"slide {n} ({sl['layout']}): needs artwork (a real screenshot or photo asset)")
+        if sl.get("layout") == "annotate":
+            pins = sl.get("pins")
+            if not isinstance(pins, list) or not 1 <= len(pins) <= 4 or not all(
+                    isinstance(p, dict) and isinstance(p.get("text"), str) and 0 <= p.get("x", -1) <= 100 and 0 <= p.get("y", -1) <= 100 for p in pins):
+                E.append(f"slide {n} (annotate): 'pins' must be 1-4 of {{x: 0-100, y: 0-100, text}} (percent of the screen)")
+        if sl.get("layout") == "flow":
+            sc = sl.get("screens")
+            if not isinstance(sc, list) or not 2 <= len(sc) <= 4:
+                E.append(f"slide {n} (flow): 'screens' must list 2-4 asset ids")
+            elif len(sl.get("steps") or []) != len(sc):
+                E.append(f"slide {n} (flow): give one 'steps' entry per screen")
+        if sl.get("layout") in ("split", "versus"):
+            for side in ("left", "right"):
+                if not isinstance(sl.get(side), dict) or not sl[side].get("label"):
+                    E.append(f"slide {n} ({sl['layout']}): '{side}' needs at least a label")
+        if sl.get("layout") == "phone" and not sl.get("artwork"):
+            E.append(f"slide {n} (phone): needs artwork (a real screenshot as an `existing` asset; never a faked screen)")
+    if m.get("post_format") == "reel":
+        vid, cov = m.get("video"), m.get("cover")
+        if not vid or not (post / vid).is_file():
+            E.append("reel: 'video' must point to the rendered mp4 inside the post folder")
+        if not cov or not (post / cov).is_file():
+            E.append("reel: 'cover' must point to a cover frame inside the post folder (it is the grid tile)")
+        if "demo" not in m.get("caption", "").lower() and "demo" not in " ".join(m.get("sources", [])).lower():
+            W.append("reel: say in the caption or sources that product screens are a demo shop")
+    elif not isinstance(slides, list) or not slides:
         E.append("slides: need at least one slide")
         slides = []
     if len(slides) > 20:
         E.append("slides: Instagram carousels allow at most 20")
-    if m.get("style", "orbit") not in ("orbit", "cards", "spec", "pano", "wireframe", "polaroid", "zoom", "editorial"):
-        E.append('"style" must be one of orbit, cards, spec, pano, wireframe, polaroid, zoom, editorial')
+    if m.get("style", "orbit") not in ("orbit", "cards", "spec", "pano", "wireframe", "polaroid", "zoom", "editorial", "studio"):
+        E.append('"style" must be one of orbit, cards, spec, pano, wireframe, polaroid, zoom, editorial, studio')
     if m.get("style") in ("polaroid", "zoom"):
         bare = [str(k) for k, sl in enumerate(slides, 1) if sl.get("layout") in ("cover", "content") and not sl.get("artwork")]
         if bare:
@@ -298,10 +425,61 @@ def validate_manifest(m: dict, post: Path) -> tuple[list[str], list[str]]:
                     lost = 1 - (min(ar_img, ar_box) / max(ar_img, ar_box))
                     if lost > 0.35:
                         W.append(f"slide {n}: cover-fit crops about {lost:.0%} of artwork '{art['asset']}'; check 'focus' or choose a closer size")
+    for n, s_ in enumerate(slides, 1):
+        if not isinstance(s_, dict):
+            continue
+        refs = list(s_.get("screens") or []) + [s_[k].get("asset") for k in ("left", "right") if isinstance(s_.get(k), dict) and s_[k].get("asset")]
+        for r in refs:
+            if r not in ids:
+                E.append(f"slide {n}: asset '{r}' is not defined in assets")
+            else:
+                used.add(r)
+        # honesty labels for real screens: demo dashboards show sample data, concept sites are concepts
+        names = [str(ids[r].get("existing", "")) for r in refs + ([s_["artwork"]["asset"]] if isinstance(s_.get("artwork"), dict) and s_["artwork"].get("asset") in ids else [])]
+        badge = str(s_.get("badge", "")).lower()
+        if any("captures/bookings/" in x and ("desktop-" in x or "dash-" in x) for x in names) and "demo" not in badge:
+            E.append(f"slide {n}: dashboard screens show a demo shop's sample data; set 'badge' (e.g. 'Demo shop · sample data')")
+        if any("captures/concepts/" in x for x in names) and "concept" not in badge and "concept" not in str(s_.get("label", "")).lower():
+            E.append(f"slide {n}: concept-site screens need 'badge' saying it is a concept (e.g. 'Concept build')")
     for aid in ids:
         if aid not in used:
             W.append(f"asset '{aid}' is defined but no slide uses it")
     return E, W
+
+
+def validate_engine(m: dict, E: list, W: list) -> None:
+    """Rules from brand/content-engine.md that apply to every post made under it (manifests with a 'pillar')."""
+    if m.get("pillar") not in PILLARS:
+        E.append(f"pillar: must be one of {', '.join(PILLARS)}")
+    if m.get("post_format", "carousel") not in POST_FORMATS:
+        E.append(f"post_format: must be one of {', '.join(POST_FORMATS)}")
+    tags = hashtags_of(m)
+    banned = {t.lower() for t in load_engine().get("banned_hashtags", [])}
+    if not 3 <= len(tags) <= 5:
+        E.append(f"hashtags: use 3 to 5 (Instagram allows at most 5); found {len(tags)}")
+    if "#AERELO" not in tags:
+        E.append("hashtags: include the branded tag spelled exactly #AERELO")
+    for t in tags:
+        if t.lower() in banned:
+            E.append(f"hashtags: {t} is banned (use #AERELO)")
+    if len(set(x.lower() for x in tags)) != len(tags):
+        E.append("hashtags: duplicate tag")
+    cap = m.get("caption", "")
+    if not isinstance(cap, str) or not cap.strip():
+        E.append("caption: required")
+        cap = ""
+    if "#" in cap:
+        E.append("caption: keep hashtags out of the caption; put them in 'hashtags' (publish-plan appends them)")
+    words = len(re.findall(r"\S+", cap))
+    if words > 150:
+        W.append(f"caption: {words} words; the brief says under 150")
+    if m.get("concept") and "concept project" not in cap.lower():
+        E.append("caption: concept work must say 'Concept project, designed by AERELO. Not client work.'")
+    for n, sl in enumerate(m.get("slides") or [], 1):
+        if isinstance(sl, dict) and sl.get("layout") == "stat" and not re.search(r"(19|20)\d\d", sl.get("source", "")):
+            E.append(f"slide {n} (stat): needs a 'source' naming the publisher and year (opened yourself)")
+    if m.get("post_format", "carousel") == "carousel" and not 2 <= len(m.get("slides") or []) <= 10:
+        E.append("slides: an Instagram carousel posted through Zernio takes 2 to 10 slides")
 
 
 # ---- ledger ----------------------------------------------------------------------------------
@@ -576,22 +754,27 @@ def cmd_render(a) -> int:
             raise UserError(f"--only must be slide numbers 1..{n}")
     led = Ledger(post)
     used = {s["artwork"]["asset"] for s in slides if s.get("artwork")}
+    for s in slides:
+        used.update(s.get("screens") or [])
+        used.update(s[k]["asset"] for k in ("left", "right") if isinstance(s.get(k), dict) and s[k].get("asset"))
     art, placeholders = resolve_art(m, post, led, a.placeholders, used)
     src = post / "source"
     logos, logo_ph, missing = lay.resolve_logos(a.placeholders, src / "_placeholder-logo")
     fonts = lay.font_css(src)
     default_theme = m.get("brand", {}).get("theme", "night")
-    n_content = sum(1 for s in slides if s["layout"] == "content")
+    counted = ("content", "chat", "phone", "checklist", "annotate", "split", "flow", "browser", "bignum", "versus", "quote")      # slides that carry the "02 / 05" counter
+    n_content = sum(1 for s in slides if s["layout"] in counted)
     pages, outs, counter = [], [], 0
     for k, s in enumerate(slides):
-        if s["layout"] == "content":
+        if s["layout"] in counted:
             counter += 1
         if only and (k + 1) not in only:
             continue
         theme = s.get("theme", default_theme)
         ctx = {"theme": theme, "i": k, "n": n, "n_content": n_content, "num": f"{counter:02d}", "W": Wd, "H": Hd,
-               "story": story, "style": m.get("style", "orbit"), "logo_url": lay.rel_url(logos[theme], src),
-               "art_url": lay.rel_url(art[s["artwork"]["asset"]], src) if s.get("artwork") else None}
+               "story": story, "style": m.get("style", "orbit"), "logo_url": lay.rel_url(logos[theme], src), "logo_light": lay.rel_url(logos["black"], src),
+               "art_url": lay.rel_url(art[s["artwork"]["asset"]], src) if s.get("artwork") else None,
+               "art_urls": {k: lay.rel_url(v, src) for k, v in art.items()}, "series": m.get("series", "")}
         name = f"slide-{k + 1:02d}"
         hf = src / f"{name}.html"
         src.mkdir(parents=True, exist_ok=True)
@@ -685,6 +868,170 @@ def cmd_pick_style(a) -> int:
     return 0
 
 
+# ---- content engine: weekly slots + publish plan (no network) -----------------------------------
+DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def jamaica_tz(eng: dict):
+    import datetime as _dt
+    return _dt.timezone(_dt.timedelta(hours=eng.get("utc_offset_hours", -5)), "Jamaica")
+
+
+TILE_KIND = {"photo": "image", "screen-cover": "screen", "flow": "screen", "browser": "screen", "annotate": "screen", "phone": "screen",
+             "split": "screen", "poster": "type", "cover": "type", "single": "type", "quote": "type", "bignum": "type", "stat": "type",
+             "versus": "type", "chat": "scene", "checklist": "type"}
+
+
+def grid_tile(m: dict) -> tuple[str, str]:
+    """(kind, ground) of a post's first slide, as it shows on the profile grid."""
+    if m.get("post_format") == "reel":           # a reel shows its cover: a real screen in a phone on the reel's ground
+        return "screen", m.get("grid_ground") or m.get("brand", {}).get("theme", "night")
+    s0 = m["slides"][0]
+    ground = s0.get("theme") or m.get("brand", {}).get("theme", "night")
+    kind = TILE_KIND.get(s0.get("layout"), "type")
+    return kind, ("photo" if kind == "image" else ground)
+
+
+def grid_problems(tiles: list[tuple[str, str, str]], cols: int = 3) -> list[str]:
+    """tiles: (slug, kind, ground), newest first. Neighbours (side by side or one above the other) must differ in kind and ground."""
+    out = []
+    for i, (slug, kind, ground) in enumerate(tiles):
+        for j in ([i + 1] if (i + 1) % cols else []) + [i + cols]:
+            if j < len(tiles):
+                o = tiles[j]
+                if kind == o[1]:
+                    out.append(f"{slug} and {o[0]} are both {kind} tiles side by side / stacked")
+                elif ground == o[2] and ground != "photo":
+                    out.append(f"{slug} and {o[0]} share the {ground} ground side by side / stacked")
+    return out
+
+
+def cmd_grid(a) -> int:
+    """FREE: preview the profile grid (newest first) from each post's rendered slide 1, cropped to Instagram's 3:4 grid tile."""
+    from PIL import Image, ImageDraw
+    tiles, imgs = [], []
+    for arg in a.posts:
+        m, post = load_manifest(arg)
+        first = post / (m["cover"] if m.get("post_format") == "reel" and m.get("cover") else "exports/slide-01.png")
+        if not first.exists():
+            print(f"{m['slug']}: no exports yet; run render first"); return 1
+        kind, ground = grid_tile(m)
+        tiles.append((m["slug"], kind, ground)); imgs.append(Image.open(first).convert("RGB"))
+    tw, gap, cols = 360, 4, 3
+    th = round(tw * 4 / 3)
+    rows = -(-len(imgs) // cols)
+    sheet = Image.new("RGB", (cols * tw + (cols - 1) * gap, 70 + rows * (th + gap)), "#0B0F0F")
+    d = ImageDraw.Draw(sheet)
+    d.text((14, 24), "aerelo.dev  planned grid (newest top-left, 3:4 tiles as the profile shows them)", fill="#F4F9F9")
+    for k, im in enumerate(imgs):
+        w, h = im.size
+        cw = min(w, round(h * 3 / 4))                     # 4:5 posts lose a strip at each side in the 3:4 grid
+        im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h)).resize((tw, th))
+        x, y = (k % cols) * (tw + gap), 70 + (k // cols) * (th + gap)
+        sheet.paste(im, (x, y))
+        if a.labels:
+            d.text((x + 8, y + th - 18), f"{k + 1}. {tiles[k][0]}  [{tiles[k][1]}/{tiles[k][2]}]", fill="#F5C13A")
+    out = Path(a.out) if a.out else CONTENT / "_grid" / "grid-preview.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out)
+    print(f"Grid preview: {shown(out)}")
+    probs = grid_problems(tiles)
+    for p_ in probs:
+        print(f"  rhythm: {p_}")
+    print("Grid rhythm OK." if not probs else f"{len(probs)} rhythm note(s): reorder the posts or change a cover.")
+    return 0
+
+
+def cmd_week(a) -> int:
+    import datetime as _dt
+    eng = load_engine()
+    start = _dt.date.fromisoformat(a.start) if a.start else _dt.date.today()
+    monday = start - _dt.timedelta(days=start.weekday())
+    print(f"Default week from Monday {monday.isoformat()} (Jamaica time, UTC{eng['utc_offset_hours']:+d}):")
+    for slot in eng["week"]:
+        d = monday + _dt.timedelta(days=DAYS.index(slot["day"]))
+        print(f"  {slot['day'][:3]} {d.isoformat()} {slot['time']}  {slot['pillar']:<15}{slot['format']:<22}{slot.get('note', '')}")
+    print("Keep a month near: " + ", ".join(f"{k} {int(v * 100)}%" for k, v in eng["pillar_share"].items()))
+    return 0
+
+
+def build_publish_plan(m: dict, post: Path, at_local, ref: str, now=None) -> dict:
+    import datetime as _dt
+    eng = load_engine()
+    tz = jamaica_tz(eng)
+    if m.get("status") != "approved":
+        raise UserError("not approved: set \"status\": \"approved\" in the manifest only after Aiden says yes to this post")
+    qa = post / "source" / "qa-report.json"
+    if m.get("post_format") == "reel":
+        vid = m.get("video")
+        if not vid or not (post / vid).is_file():
+            raise UserError("reel: set 'video' to the rendered mp4 inside the post folder")
+        media = [vid]
+    else:
+        if not qa.is_file():
+            raise UserError("render the post first (no qa-report.json)")
+        rep = json.loads(qa.read_text(encoding="utf-8"))
+        if rep.get("placeholders_used") or rep.get("placeholder_logo"):
+            raise UserError("the last render used placeholders; render with real artwork and logo")
+        errs = sum(1 for s in rep.get("slides", []) for i in s.get("issues", []) if i.get("level") == "error")
+        if errs:
+            raise UserError(f"the last render failed QA ({errs} problem(s)); fix and re-render")
+        media = [f"exports/slide-{k + 1:02d}.png" for k in range(len(m["slides"]))]
+        missing = [x for x in media if not (post / x).is_file()]
+        if missing:
+            raise UserError("missing exports: " + ", ".join(missing))
+    rel = post.resolve().relative_to(REPO).as_posix() if post.resolve().is_relative_to(REPO) else f"content/{post.name}"
+    urls = [f"{eng['raw_base']}/{ref}/{rel}/{x}" for x in media]
+    when = at_local.replace(tzinfo=tz)
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    minutes = int((when - now).total_seconds() // 60)
+    if minutes < 10:
+        raise UserError(f"publish time {when.isoformat()} is {minutes} min from now; pick a time at least 10 minutes ahead")
+    tags = " ".join(hashtags_of(m))
+    fmt = {"carousel": "Carousel", "single": "Single image", "reel": "Reel"}[m.get("post_format", "carousel")]
+    hour = when.strftime("%I").lstrip("0") + ("" if when.minute == 0 else when.strftime(":%M")) + when.strftime("%p").lower()
+    return {
+        "slug": m["slug"],
+        "publish_at_jamaica": when.isoformat(),
+        "publish_at_utc": when.astimezone(_dt.timezone.utc).isoformat(),
+        "computed_at_utc": now.isoformat(),
+        "zernio_posts_create": {
+            "platform": "instagram", "account_id": eng["zernio_account_id"],
+            "content": m["caption"].strip() + ("\n\n" + tags if tags else ""),
+            "media_urls": ",".join(urls), "schedule_minutes": minutes,
+        },
+        "notion_row": {
+            "Post": f"{when.strftime('%a')} {hour} | {m['pillar'].capitalize()} | {m.get('title') or m['topic']}",
+            "Publish Date": when.isoformat(), "Status": "Scheduled", "Format": fmt, "Platform": ["Instagram"],
+            "Instagram Caption": m["caption"].strip(), "Hashtags": tags, "Asset Link": urls[0],
+            "Editable File": f"{eng['tree_base']}/{ref}/{rel}",
+            "Notes": f"Pillar: {m['pillar']}. Sources: {', '.join(m.get('sources', [])) or 'none'}. Zernio post ID: (fill in after posts_create).",
+        },
+        "checklist": [
+            f"Push the exports to '{ref}' first, and open one media URL to confirm it loads (raw URLs 404 until pushed).",
+            "schedule_minutes counts from computed_at_utc: re-run publish-plan right before calling posts_create.",
+            "After posts_create: put the Zernio post ID in Notes, Status Scheduled; after it goes live: Status Posted + Instagram URL.",
+        ],
+    }
+
+
+def cmd_publish_plan(a) -> int:
+    import datetime as _dt
+    m, post, W = must_validate(a.post)
+    if "pillar" not in m:
+        raise UserError("publish-plan is for content-engine posts: add 'pillar', 'post_format' and 'hashtags' (brand/content-engine.md)")
+    try:
+        at = _dt.datetime.strptime(a.at, "%Y-%m-%d %H:%M")
+    except ValueError:
+        raise UserError("--at must look like '2026-12-28 12:00' (Jamaica time)")
+    plan_ = build_publish_plan(m, post, at, a.ref)
+    out = post / "publish.json"
+    out.write_text(json.dumps(plan_, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(plan_, indent=2, ensure_ascii=False))
+    print(f"\nWrote {shown(out)}. Nothing was posted: call Zernio posts_create with zernio_posts_create, then log notion_row.")
+    return 0
+
+
 STARTER = {
     "slug": "", "topic": "", "format": "portrait",
     "brand": {"name": "AERELO", "theme": "night"},
@@ -738,6 +1085,12 @@ def main(argv=None) -> int:
     p.add_argument("--dry", action="store_true", help="preview only, never spend"); p.add_argument("--override-budget", action="store_true")
     p.add_argument("--retry-pending", action="store_true"); p.add_argument("--env-file", type=Path); p.set_defaults(fn=cmd_regen)
     p = sub.add_parser("review"); post_arg(p); p.set_defaults(fn=cmd_review)
+    p = sub.add_parser("grid"); p.add_argument("posts", nargs="+", help="post slugs, newest first"); p.add_argument("--out")
+    p.add_argument("--labels", action="store_true", help="print slug and tile type on each tile"); p.set_defaults(fn=cmd_grid)
+    p = sub.add_parser("week"); p.add_argument("--start", help="any date in the week, YYYY-MM-DD (default today)"); p.set_defaults(fn=cmd_week)
+    p = sub.add_parser("publish-plan"); post_arg(p)
+    p.add_argument("--at", required=True, help="publish time, Jamaica time: 'YYYY-MM-DD HH:MM'")
+    p.add_argument("--ref", default="main", help="git branch/commit the exports are pushed to (for raw URLs)"); p.set_defaults(fn=cmd_publish_plan)
     p = sub.add_parser("render"); post_arg(p)
     p.add_argument("--placeholders", action="store_true", help="use stand-in artwork/logo where real files are missing (layout test only)")
     p.add_argument("--only", help="comma-separated slide numbers, e.g. 1,3"); p.set_defaults(fn=cmd_render)

@@ -1,0 +1,53 @@
+{
+  "slug": "story-a-or-b",
+  "status": "approved",
+  "style": "studio",
+  "hashtags": "#AERELO #WebDesign #SmallBusinessTips #JamaicaBusiness",
+  "sources": [],
+  "title": "Which site would you stop on?",
+  "series": "Small business, plainly",
+  "topic": "Story, reply prompt",
+  "pillar": "local",
+  "post_format": "single",
+  "format": "story",
+  "brand": {
+    "name": "AERELO",
+    "theme": "sand"
+  },
+  "slides": [
+    {
+      "layout": "flow",
+      "title": "Which one makes\nyou *stop?*",
+      "title_size": 96,
+      "badge": "Concept sites · designed by AERELO",
+      "screens": [
+        "a",
+        "b"
+      ],
+      "marks": [
+        "A",
+        "B"
+      ],
+      "steps": [
+        "",
+        ""
+      ],
+      "phone_width": 256,
+      "step_size": 30,
+      "ask": "Reply *A or B*"
+    }
+  ],
+  "caption": "Which site would you stop on?\n\nConcept project, designed by AERELO. Not client work.\n\nGet a free website audit. Link in bio.",
+  "planned_slot": "Sat 2027-01-02 10:30 (Jamaica)",
+  "concept": true,
+  "assets": [
+    {
+      "id": "a",
+      "existing": "../../brand/captures/concepts/fade-factory/m-hero.jpg"
+    },
+    {
+      "id": "b",
+      "existing": "../../brand/captures/concepts/driftwood-v2/m-hero.jpg"
+    }
+  ]
+}

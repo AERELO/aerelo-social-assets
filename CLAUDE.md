@@ -2,12 +2,33 @@
 
 The company name is **AERELO** (never "AERELO Studios") in all copy, captions and file names.
 
-## Existing workflow (unchanged; this file only adds to it)
-- Cadence: 3 posts a day (9am / 1pm / 6pm Jamaica time, UTC-5). Every post is logged in the Notion Content Calendar.
-- Statics are rendered to PNG in this repo and scheduled in Metricool from `raw.githubusercontent.com` URLs. Scheduling or publishing only happens when the user asks for it.
-- Text-only statics can still use `templates/static/carousel_single_generator.py`. Videos use `templates/video/` (run `audit2.py` before rendering any reel). Both are untouched.
-- Rules: no prices on social posts; claims only from `claims.md`; one continuity device per carousel (orbit line by default, or another style from `brand/carousel-formats.md`); Night is the default ground, Paper about one post in three; one gold accent; at most one splash of teal; 84px text margins; 9:16 keeps top 250px and bottom 340px clear.
-- Brand source of truth is the Project docs: `aerelo-design-theme.md`, `aerelo-design-system.md`, `aerelo-production-workflow.md`.
+## Start here: the Instagram content engine
+**`brand/content-engine.md` is the standing brief for @aerelo.dev** (Aiden, Dec 20, 2026): who we talk to, what is live vs coming soon,
+voice and grounds, pillars and the weekly mix, format recipes, the daily research → create → review → publish → log workflow, and the
+guardrails. Read it at the start of every session. It replaces the old 3-posts-a-day cadence and the Metricool workflow.
+Aiden's latest message, then aerelo.dev, then the Notion price list outrank it.
+
+- **Cadence:** 4 feed posts a week (Mon 12:00 Teach carousel, Wed 18:00 Show Reel, Thu 09:00 Teach/Prove, Sat 10:00 Offer/Local,
+  Jamaica time, UTC-5) plus Stories. `python tools/social/social.py week` prints the slots.
+- **Every new post** is a `content/<slug>/manifest.json` with `pillar`, `post_format`, `hashtags` (3–5, incl. `#AERELO`) and `status`.
+  Those manifests get the content-engine checks in `social.py validate` (hashtags, caption, concept label, sourced stats, no prices at all (Aiden, Dec 21: `pricing.json` `posts_may_show_prices: false`;
+  every post ends on "Book a free call" or "Get a free website audit"), coming-soon wording). Older manifests without `pillar` keep the old rules.
+- **Visual layouts** for "one real visual per post": `chat` (message thread), `phone` (a real screenshot in a phone frame, `existing`
+  asset, never faked), `checklist` (save-this card). Grounds: `black` (product/demos), `mist` (education), `teal` (promo), plus `night`/`paper`, and the social palette
+  `ink`, `lagoon`, `hibiscus`, `sand`, `seaglass`, `blush`, `sun` (see the brief; `sun` at most 1 tile in 9).
+- **Publishing:** Zernio, Instagram account `aerelo.dev`, ID `6b1855d8fc7fee4a6e9eee9b`. Only after Aiden says yes in his own words: set
+  `"status": "approved"`, push the exports, then `social.py publish-plan <slug> --at "YYYY-MM-DD HH:MM"` for the exact `posts_create`
+  arguments and Notion row. Scheduling, publishing, editing/deleting posts, and replying to comments or DMs all need his yes.
+- **Logging:** every post in the Notion Content Calendar with the fields in `brand/content-engine.md` (Daily workflow, step 6).
+- **Studio style and real screens:** `"style": "studio"` plus layouts `screen-cover`, `annotate`, `split`, `flow`, `browser`, `bignum`,
+  `versus`, `quote` (see `tools/social/README.md`). Real product screens live in `brand/captures/` (Bookings demo shops Fade Factory,
+  Lush Locks, Blue Mahoe with sample data; 7 concept sites). Bookings dashboard screens need a "demo" badge, concept screens a
+  "concept" badge/label; `validate` enforces it. Hooks, formats, captions and the idea bank: **`brand/content-bank.md`**.
+- **Grid rhythm:** first slides alternate image (`photo`), screen and type (`poster` etc.) tiles; run `social.py grid` on the week's
+  posts before asking for approval and show Aiden the grid preview with the posts.
+- Statics can still use `templates/static/carousel_single_generator.py`; Reels use `templates/video/` (run `audit2.py` before rendering).
+- Brand source of truth is the Project docs (`aerelo-design-theme.md`, `aerelo-design-system.md`, `aerelo-production-workflow.md`);
+  company name in copy is **AERELO**.
 
 ## Social content with generated artwork (OpenAI Images)
 Full docs: `tools/social/README.md`. Entry points: `tools/social/social.py` (posts) and `tools/social/imagegen.py` (single image, access check). Brand look for artwork: `brand/art-direction.md`.
@@ -28,7 +49,7 @@ Generation needs to reach `api.openai.com`. The claude.ai cloud workspace blocks
 5. **Generate:** `social.py generate <slug>`. It runs on its own inside the budget, sequentially, and reuses cached assets.
 6. **Review the artwork yourself before using it.** Run `social.py review <slug>`, then open each original at full size and apply the review checklist in `brand/art-direction.md` (palette, one gold accent, empty space where text goes, no text/faces/clutter/generic-AI tropes, crops well, set feels consistent). Reject weak images and fix them with `social.py regen <slug> <asset-id>` (max 2 per asset). If it is still weak, change the concept, not just the wording. Never put an image you would not post into a carousel.
 7. **Render:** `social.py render <slug>` (never calls the API; free to re-run for any copy or layout change). Read the QA output (overflow, margins, fonts, distortion, dimensions, order) and fix problems. Do not hand over exports that failed QA.
-8. **Present for approval:** show `contact-sheet.png` and the key slides, with `caption.md`. Then wait. Scheduling/publishing and logging in the Notion calendar happen only after the user approves, following the existing workflow.
+8. **Present for approval:** show `contact-sheet.png` and the key slides, with `caption.md`. Then wait. Scheduling/publishing (Zernio) and logging in the Notion calendar happen only after the user approves, following `brand/content-engine.md`.
 
 ### Changing artwork
 - Prompt or art direction edited -> the asset becomes **stale** and is not regenerated automatically; use `regen`.

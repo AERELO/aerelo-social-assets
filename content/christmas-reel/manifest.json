@@ -1,0 +1,25 @@
+{
+  "slug": "christmas-reel",
+  "title": "Merry Christmas: your link keeps booking (Reel)",
+  "topic": "Reel: Christmas greeting; while the shop is closed, a customer books Tue Dec 29 on the Fade Factory demo booking page",
+  "series": "Bookings, for real",
+  "pillar": "local",
+  "post_format": "reel",
+  "status": "rejected",
+  "brand": {
+    "name": "AERELO",
+    "theme": "hibiscus"
+  },
+  "grid_ground": "hibiscus",
+  "video": "exports/reel.mp4",
+  "cover": "exports/cover.jpg",
+  "reel_spec": "templates/video/screenreel/specs/r3-christmas.json",
+  "caption": "Merry Christmas from all of us at AERELO.\n\nShut the laptop, close the shop, eat well. If you've got a booking link, people can still pick a time for next week while you rest. (Demo shop, real AERELO Bookings screens.)\n\nSee you on the other side of the ham.",
+  "hashtags": "#AERELO #MerryChristmas #JamaicaBusiness #SupportLocalJA",
+  "sources": [
+    "Screens: AERELO Bookings, Fade Factory demo shop (seeded sample data), captured Dec 21 2026 from aerelo-bookings running locally; badge on screen says demo"
+  ],
+  "planned_slot": "not used: Aiden, Dec 21: no videos for now, images only",
+  "notes": "Replaces merry-christmas (single, moved to the bank). Music is synthesized (templates/video/screenreel/screenmusic.py), no licensed audio.",
+  "slides": []
+}

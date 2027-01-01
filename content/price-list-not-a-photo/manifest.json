@@ -1,0 +1,57 @@
+{
+  "slug": "price-list-not-a-photo",
+  "title": "Your price list is not a photo",
+  "series": "Stop doing this",
+  "topic": "Teach: post prices as text, not a photo of the board",
+  "pillar": "teach",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "sand"
+  },
+  "assets": [],
+  "slides": [
+    {
+      "layout": "poster",
+      "kicker": "Stop doing this",
+      "headline": "Your price list\nis not a *photo.*",
+      "headline_size": 150,
+      "footer": "Swipe →"
+    },
+    {
+      "layout": "content",
+      "title": "Search can't\n*read it* well.",
+      "lead": "Google and screen readers handle text far better than a photo of a board. \"Braids price Kingston\" finds words, not pictures."
+    },
+    {
+      "layout": "content",
+      "title": "It's wrong\n*by Friday.*",
+      "lead": "Change one price and the whole photo is out of date. Text takes a minute to fix."
+    },
+    {
+      "layout": "split",
+      "title": "Photo vs\n*text.*",
+      "left": {
+        "label": "Photo of the board",
+        "text": "Blurry on small phones. Can't search it. Can't copy it."
+      },
+      "right": {
+        "label": "A services list",
+        "text": "Readable, searchable, and every service has a Book button."
+      }
+    },
+    {
+      "layout": "close",
+      "headline": "Save this for your\nnext *price change.*",
+      "cta": "Free website audit",
+      "sub": "Get a free website audit. Link in bio."
+    }
+  ],
+  "caption": "Your price list is not a photo.\n\nA picture of the board is hard to read on a small phone, can't be searched, and is out of date the moment one price changes. Put your services and prices on your site as text, each with a Book button.\n\nWant us to look at your site? Get a free website audit. Link in bio.",
+  "hashtags": "#AERELO #SmallBusinessTips #WebDesign #JamaicaBusiness",
+  "sources": [],
+  "planned_slot": "Thu 2026-12-24 18:00 (Jamaica)"
+}

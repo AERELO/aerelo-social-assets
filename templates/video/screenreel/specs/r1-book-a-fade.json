@@ -1,0 +1,120 @@
+{
+ "name": "r1-book-a-fade",
+ "duration": 21.5,
+ "bpm": 100,
+ "mood": "bright",
+ "bg": "#0C2027",
+ "bg2": "#16363d",
+ "badge": "Demo shop \u00b7 real AERELO Bookings",
+ "scenes": [
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-1-services.jpg",
+   "at": 0,
+   "tap": [
+    83.5703125,
+    630.921875,
+    1.6
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-1b-picked.jpg",
+   "at": 2.0,
+   "slide": false,
+   "tap": [
+    314.0,
+    724.734375,
+    2.6
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-2-barber.jpg",
+   "at": 3.1,
+   "tap": [
+    122.9609375,
+    281.421875,
+    4.5
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-3a-day.jpg",
+   "at": 5.1,
+   "tap": [
+    102.0,
+    393.671875,
+    6.0
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-3-times.jpg",
+   "at": 6.5,
+   "slide": false,
+   "tap": [
+    194.9921875,
+    623.046875,
+    7.6
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-3b-picked.jpg",
+   "at": 8.0,
+   "slide": false,
+   "tap": [
+    314.0,
+    810.0,
+    8.7
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-4-confirm.jpg",
+   "at": 9.2,
+   "tap": [
+    280.890625,
+    810.0,
+    10.8
+   ]
+  },
+  {
+   "src": "../../../../brand/captures/bookings/reel-frames/r1-5-booked.jpg",
+   "at": 11.4,
+   "zoom": {
+    "to": 1.32,
+    "t0": 12.4,
+    "d": 1.8,
+    "y": 12,
+    "x": 0
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Book a fade<br><b>in 4 taps.</b>",
+   "at": 0,
+   "out": 2.9
+  },
+  {
+   "text": "2 \u00b7 Barber",
+   "at": 3.2,
+   "out": 5.0
+  },
+  {
+   "text": "3 \u00b7 Time",
+   "at": 5.2,
+   "out": 9.0
+  },
+  {
+   "text": "4 \u00b7 Done.",
+   "at": 9.3,
+   "out": 11.3
+  },
+  {
+   "text": "Booked. <b>No DMs.</b>",
+   "at": 11.5,
+   "out": 16.6
+  }
+ ],
+ "end": {
+  "at": 17.0,
+  "cta": "Comment BOOK",
+  "sub": "AERELO Bookings"
+ }
+}

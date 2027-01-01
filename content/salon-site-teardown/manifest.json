@@ -1,0 +1,122 @@
+{
+  "slug": "salon-site-teardown",
+  "title": "Salon homepage teardown",
+  "series": "Site teardown",
+  "topic": "Prove: what the Crown & Cove concept salon site does on a phone, annotated",
+  "pillar": "prove",
+  "post_format": "carousel",
+  "status": "approved",
+  "style": "studio",
+  "concept": true,
+  "format": "portrait",
+  "brand": {
+    "name": "AERELO",
+    "theme": "mist"
+  },
+  "assets": [
+    {
+      "id": "hero",
+      "existing": "../../brand/captures/concepts/crown-cove/m-hero.jpg"
+    },
+    {
+      "id": "stylist",
+      "existing": "../../brand/captures/concepts/crown-cove/m-feature-1.jpg"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "photo",
+      "artwork": {
+        "asset": "hero",
+        "focus": "50% 0%"
+      },
+      "badge": "Concept build · site teardown",
+      "theme": "mist",
+      "scrim_color": "light"
+    },
+    {
+      "layout": "annotate",
+      "title": "This salon site answers\n*3 questions* first.",
+      "title_size": 60,
+      "artwork": {
+        "asset": "hero"
+      },
+      "device_width": 400,
+      "badge": "Concept build",
+      "pins": [
+        {
+          "x": 50,
+          "y": 24,
+          "text": "The promise in five words, not “Welcome to our salon”"
+        },
+        {
+          "x": 88,
+          "y": 41,
+          "text": "Who it's for: cuts, colour, protective styles"
+        },
+        {
+          "x": 70,
+          "y": 59,
+          "text": "Book button before the first scroll"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "title": "Same salon.\nTwo first lines.",
+      "left": {
+        "label": "Typical",
+        "text": "Welcome to our salon! We are passionate about beauty and pride ourselves on excellence and customer service.",
+        "size": 36
+      },
+      "right": {
+        "label": "Crown & Cove",
+        "text": "Polished hair. Unhurried care.\n\nPrecision cuts, colour and protective styles in a calm, light-filled studio.",
+        "size": 36
+      }
+    },
+    {
+      "layout": "annotate",
+      "title": "Booking that feels\nlike the *brand.*",
+      "artwork": {
+        "asset": "stylist"
+      },
+      "device_width": 400,
+      "badge": "Concept build",
+      "pins": [
+        {
+          "x": 88,
+          "y": 36,
+          "text": "“First available” for people who don't mind"
+        },
+        {
+          "x": 88,
+          "y": 63,
+          "text": "Each stylist says what they're best at"
+        },
+        {
+          "x": 30,
+          "y": 16,
+          "text": "Four steps, always visible"
+        }
+      ]
+    },
+    {
+      "layout": "content",
+      "title": "Steal this for\nyour own site.",
+      "lead": "Promise first. Who it's for second. A book button before anyone has to scroll."
+    },
+    {
+      "layout": "close",
+      "headline": "Want your homepage\nchecked like this?",
+      "sub": "Get a free website audit. Link in bio.",
+      "cta": "Free website audit"
+    }
+  ],
+  "caption": "Most salon sites open with “Welcome to our salon.” This one opens with what you get.\n\nCrown & Cove answers three questions before you scroll: what do I get, is it for me, and how do I book. Then booking feels like the brand, not a form.\n\nConcept project, designed by AERELO. Not client work.\n\nWant your homepage checked like this? Get a free website audit. Link in bio.",
+  "hashtags": "#AERELO #WebDesign #SalonOwner #JamaicaBusiness #SmallBusinessTips",
+  "sources": [
+    "Screens: Crown & Cove concept build, Portfolio repo social-kit/captures"
+  ],
+  "planned_slot": "Thu 2026-12-24 13:00 (Jamaica)"
+}
